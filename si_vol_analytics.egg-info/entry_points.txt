@@ -1,0 +1,2 @@
+[console_scripts]
+si-vol = si_vol.pipeline.runner:app

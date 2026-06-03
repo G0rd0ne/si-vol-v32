@@ -1,0 +1,905 @@
+2026-05-28 21:53:34 | INFO     | __main__ | === Si Dual-Contract Vol State 3.2.0 ===
+2026-05-28 21:53:34 | INFO     | __main__ | === Engine dual_vol_engine_1.1.0 | Query date: 2026-05-29 ===
+======================================================================
+  Si Vol Pipeline v3.2.0 — Execution Log
+  Started: 2026-05-28 21:53:34
+  Query date: 2026-05-29
+  Config: tdy=252, timezone=Europe/Moscow
+======================================================================
+
+─── STEP 1/33: Contract Identification ────────────────────────────────────────────────────────────
+  [21:53:34.871] → Starting Contract Identification
+2026-05-28 21:53:34 | INFO     | __main__ | -- Contract identification --
+2026-05-28 21:53:34 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): iss.moex.com:443
+2026-05-28 21:53:36 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiH1.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:36 | DEBUG    | si_vol.moex.contracts | SiH1 LSTTRADE = 2021-03-18
+2026-05-28 21:53:36 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiM1.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:36 | DEBUG    | si_vol.moex.contracts | SiM1 LSTTRADE = 2021-06-17
+2026-05-28 21:53:36 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiU1.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:36 | DEBUG    | si_vol.moex.contracts | SiU1 LSTTRADE = 2021-09-16
+2026-05-28 21:53:37 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiZ1.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:37 | DEBUG    | si_vol.moex.contracts | SiZ1 LSTTRADE = 2021-12-16
+2026-05-28 21:53:37 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiH2.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:37 | DEBUG    | si_vol.moex.contracts | SiH2 LSTTRADE = 2022-03-17
+2026-05-28 21:53:37 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiM2.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:37 | DEBUG    | si_vol.moex.contracts | SiM2 LSTTRADE = 2022-06-16
+2026-05-28 21:53:37 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiU2.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:37 | DEBUG    | si_vol.moex.contracts | SiU2 LSTTRADE = 2022-09-15
+2026-05-28 21:53:37 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiZ2.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:37 | DEBUG    | si_vol.moex.contracts | SiZ2 LSTTRADE = 2022-12-15
+2026-05-28 21:53:38 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiH3.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:38 | DEBUG    | si_vol.moex.contracts | SiH3 LSTTRADE = 2023-03-16
+2026-05-28 21:53:38 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiM3.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:38 | DEBUG    | si_vol.moex.contracts | SiM3 LSTTRADE = 2023-06-15
+2026-05-28 21:53:38 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiU3.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:38 | DEBUG    | si_vol.moex.contracts | SiU3 LSTTRADE = 2023-09-21
+2026-05-28 21:53:38 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiZ3.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:38 | DEBUG    | si_vol.moex.contracts | SiZ3 LSTTRADE = 2023-12-21
+2026-05-28 21:53:38 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiH4.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:38 | DEBUG    | si_vol.moex.contracts | SiH4 LSTTRADE = 2024-03-21
+2026-05-28 21:53:39 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiM4.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:39 | DEBUG    | si_vol.moex.contracts | SiM4 LSTTRADE = 2024-06-20
+2026-05-28 21:53:39 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiU4.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:39 | DEBUG    | si_vol.moex.contracts | SiU4 LSTTRADE = 2024-09-19
+2026-05-28 21:53:39 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiZ4.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:39 | DEBUG    | si_vol.moex.contracts | SiZ4 LSTTRADE = 2024-12-19
+2026-05-28 21:53:39 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiH5.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:39 | DEBUG    | si_vol.moex.contracts | SiH5 LSTTRADE = 2025-03-20
+2026-05-28 21:53:39 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiM5.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:39 | DEBUG    | si_vol.moex.contracts | SiM5 LSTTRADE = 2025-06-19
+2026-05-28 21:53:40 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiU5.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:40 | DEBUG    | si_vol.moex.contracts | SiU5 LSTTRADE = 2025-09-18
+2026-05-28 21:53:40 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiZ5.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:40 | DEBUG    | si_vol.moex.contracts | SiZ5 LSTTRADE = 2025-12-18
+2026-05-28 21:53:40 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiH6.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:40 | DEBUG    | si_vol.moex.contracts | SiH6 LSTTRADE = 2026-03-19
+2026-05-28 21:53:40 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiM6.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:40 | DEBUG    | si_vol.moex.contracts | SiM6 LSTTRADE = 2026-06-18
+2026-05-28 21:53:41 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiU6.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:41 | DEBUG    | si_vol.moex.contracts | SiU6 LSTTRADE = 2026-09-17
+2026-05-28 21:53:41 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiZ6.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:41 | DEBUG    | si_vol.moex.contracts | SiZ6 LSTTRADE = 2026-12-17
+2026-05-28 21:53:41 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiH7.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:41 | DEBUG    | si_vol.moex.contracts | SiH7 LSTTRADE = 2027-03-18
+2026-05-28 21:53:41 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiM7.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:41 | DEBUG    | si_vol.moex.contracts | SiM7 LSTTRADE = 2027-06-17
+2026-05-28 21:53:41 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiU7.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:41 | DEBUG    | si_vol.moex.contracts | SiU7 LSTTRADE = 2027-09-16
+2026-05-28 21:53:42 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiZ7.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:42 | DEBUG    | si_vol.moex.contracts | SiZ7 estimated = 2027-12-16
+2026-05-28 21:53:42 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiH8.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:42 | DEBUG    | si_vol.moex.contracts | SiH8 estimated = 2028-03-16
+2026-05-28 21:53:42 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiM8.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:42 | DEBUG    | si_vol.moex.contracts | SiM8 estimated = 2028-06-15
+2026-05-28 21:53:42 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiU8.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:42 | DEBUG    | si_vol.moex.contracts | SiU8 estimated = 2028-09-21
+2026-05-28 21:53:42 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiZ8.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:42 | DEBUG    | si_vol.moex.contracts | SiZ8 estimated = 2028-12-21
+2026-05-28 21:53:42 | INFO     | __main__ |   F-10: SiU3 exp=2023-09-21 [EXPIRED]
+  [21:53:42.946]   F-10: SiU3 exp=2023-09-21 [EXPIRED]
+2026-05-28 21:53:42 | INFO     | __main__ |    F-9: SiZ3 exp=2023-12-21 [EXPIRED]
+  [21:53:42.946]   F-9: SiZ3 exp=2023-12-21 [EXPIRED]
+2026-05-28 21:53:42 | INFO     | __main__ |    F-8: SiH4 exp=2024-03-21 [EXPIRED]
+  [21:53:42.946]   F-8: SiH4 exp=2024-03-21 [EXPIRED]
+2026-05-28 21:53:42 | INFO     | __main__ |    F-7: SiM4 exp=2024-06-20 [EXPIRED]
+  [21:53:42.946]   F-7: SiM4 exp=2024-06-20 [EXPIRED]
+2026-05-28 21:53:42 | INFO     | __main__ |    F-6: SiU4 exp=2024-09-19 [EXPIRED]
+  [21:53:42.946]   F-6: SiU4 exp=2024-09-19 [EXPIRED]
+2026-05-28 21:53:42 | INFO     | __main__ |    F-5: SiZ4 exp=2024-12-19 [EXPIRED]
+  [21:53:42.946]   F-5: SiZ4 exp=2024-12-19 [EXPIRED]
+2026-05-28 21:53:42 | INFO     | __main__ |    F-4: SiH5 exp=2025-03-20 [EXPIRED]
+  [21:53:42.946]   F-4: SiH5 exp=2025-03-20 [EXPIRED]
+2026-05-28 21:53:42 | INFO     | __main__ |    F-3: SiM5 exp=2025-06-19 [EXPIRED]
+  [21:53:42.946]   F-3: SiM5 exp=2025-06-19 [EXPIRED]
+2026-05-28 21:53:42 | INFO     | __main__ |    F-2: SiU5 exp=2025-09-18 [EXPIRED]
+  [21:53:42.946]   F-2: SiU5 exp=2025-09-18 [EXPIRED]
+2026-05-28 21:53:42 | INFO     | __main__ |    F-1: SiZ5 exp=2025-12-18 [EXPIRED]
+  [21:53:42.946]   F-1: SiZ5 exp=2025-12-18 [EXPIRED]
+2026-05-28 21:53:42 | INFO     | __main__ |     F0: SiH6 exp=2026-03-19 [EXPIRED]
+  [21:53:42.946]   F0: SiH6 exp=2026-03-19 [EXPIRED]
+2026-05-28 21:53:42 | INFO     | __main__ |     F1: SiM6 exp=2026-06-18 [DTE=14td/20cd]
+  [21:53:42.946]   F1: SiM6 exp=2026-06-18 [DTE=14td/20cd]
+2026-05-28 21:53:42 | INFO     | __main__ |     F2: SiU6 exp=2026-09-17 [DTE=79td/111cd]
+  [21:53:42.946]   F2: SiU6 exp=2026-09-17 [DTE=79td/111cd]
+  [21:53:42.946] ← 13 contracts found (8.075s)
+
+─── STEP 2/33: DTE Calculation ────────────────────────────────────────────────────────────
+  [21:53:42.946] → Starting DTE Calculation
+  [21:53:42.946]   F1: DTE=14td/20cd
+  [21:53:42.946]   F2: DTE=79td/111cd
+  [21:53:42.946]   F0: expired 50td/71cd ago
+  [21:53:42.946] ← DTE calculated (0.000s)
+
+─── STEP 3/33: Download OHLCV ────────────────────────────────────────────────────────────
+  [21:53:42.946] → Starting Download OHLCV
+2026-05-28 21:53:42 | INFO     | __main__ | -- Downloading OHLCV --
+2026-05-28 21:53:42 | INFO     | si_vol.data.loader | Downloading F1: SiM6
+2026-05-28 21:53:43 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiM6/candles.json?from=2024-10-06&till=2026-05-29&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:43 | DEBUG    | si_vol.data.loader | Loaded 398 bars for SiM6
+2026-05-28 21:53:43 | INFO     | si_vol.data.loader |   398 bars
+2026-05-28 21:53:43 | INFO     | si_vol.data.loader | Downloading F2: SiU6
+2026-05-28 21:53:43 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiU6/candles.json?from=2024-10-06&till=2026-05-29&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:44 | DEBUG    | si_vol.data.loader | Loaded 390 bars for SiU6
+2026-05-28 21:53:44 | INFO     | si_vol.data.loader |   390 bars
+2026-05-28 21:53:44 | INFO     | si_vol.data.loader | Downloading F-10: SiU3 (active phase)
+2026-05-28 21:53:44 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiU3/candles.json?from=2022-09-21&till=2023-09-21&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:44 | DEBUG    | si_vol.data.loader | Loaded 255 bars for SiU3
+2026-05-28 21:53:44 | INFO     | si_vol.data.loader |   255 bars
+2026-05-28 21:53:44 | INFO     | si_vol.data.loader | Downloading F-9: SiZ3 (active phase)
+2026-05-28 21:53:44 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiZ3/candles.json?from=2022-12-21&till=2023-12-21&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:44 | DEBUG    | si_vol.data.loader | Loaded 256 bars for SiZ3
+2026-05-28 21:53:44 | INFO     | si_vol.data.loader |   256 bars
+2026-05-28 21:53:44 | INFO     | si_vol.data.loader | Downloading F-8: SiH4 (active phase)
+2026-05-28 21:53:45 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiH4/candles.json?from=2023-03-22&till=2024-03-21&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:45 | DEBUG    | si_vol.data.loader | Loaded 255 bars for SiH4
+2026-05-28 21:53:45 | INFO     | si_vol.data.loader |   255 bars
+2026-05-28 21:53:45 | INFO     | si_vol.data.loader | Downloading F-7: SiM4 (active phase)
+2026-05-28 21:53:45 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiM4/candles.json?from=2023-06-21&till=2024-06-20&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:45 | DEBUG    | si_vol.data.loader | Loaded 256 bars for SiM4
+2026-05-28 21:53:45 | INFO     | si_vol.data.loader |   256 bars
+2026-05-28 21:53:45 | INFO     | si_vol.data.loader | Downloading F-6: SiU4 (active phase)
+2026-05-28 21:53:46 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiU4/candles.json?from=2023-09-20&till=2024-09-19&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:46 | DEBUG    | si_vol.data.loader | Loaded 256 bars for SiU4
+2026-05-28 21:53:46 | INFO     | si_vol.data.loader |   256 bars
+2026-05-28 21:53:46 | INFO     | si_vol.data.loader | Downloading F-5: SiZ4 (active phase)
+2026-05-28 21:53:46 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiZ4/candles.json?from=2023-12-20&till=2024-12-19&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:46 | DEBUG    | si_vol.data.loader | Loaded 256 bars for SiZ4
+2026-05-28 21:53:46 | INFO     | si_vol.data.loader |   256 bars
+2026-05-28 21:53:46 | INFO     | si_vol.data.loader | Downloading F-4: SiH5 (active phase)
+2026-05-28 21:53:46 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiH5/candles.json?from=2024-03-20&till=2025-03-20&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:47 | DEBUG    | si_vol.data.loader | Loaded 257 bars for SiH5
+2026-05-28 21:53:47 | INFO     | si_vol.data.loader |   257 bars
+2026-05-28 21:53:47 | INFO     | si_vol.data.loader | Downloading F-3: SiM5 (active phase)
+2026-05-28 21:53:47 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiM5/candles.json?from=2024-06-19&till=2025-06-19&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:47 | DEBUG    | si_vol.data.loader | Loaded 256 bars for SiM5
+2026-05-28 21:53:47 | INFO     | si_vol.data.loader |   256 bars
+2026-05-28 21:53:47 | INFO     | si_vol.data.loader | Downloading F-2: SiU5 (active phase)
+2026-05-28 21:53:48 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiU5/candles.json?from=2024-09-18&till=2025-09-18&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:48 | DEBUG    | si_vol.data.loader | Loaded 256 bars for SiU5
+2026-05-28 21:53:48 | INFO     | si_vol.data.loader |   256 bars
+2026-05-28 21:53:48 | INFO     | si_vol.data.loader | Downloading F-1: SiZ5 (active phase)
+2026-05-28 21:53:48 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiZ5/candles.json?from=2024-12-18&till=2025-12-18&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:49 | DEBUG    | si_vol.data.loader | Loaded 256 bars for SiZ5
+2026-05-28 21:53:49 | INFO     | si_vol.data.loader |   256 bars
+2026-05-28 21:53:49 | INFO     | si_vol.data.loader | Downloading F0: SiH6 (active phase)
+2026-05-28 21:53:49 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiH6/candles.json?from=2025-03-19&till=2026-03-19&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 21:53:50 | DEBUG    | si_vol.data.loader | Loaded 254 bars for SiH6
+2026-05-28 21:53:50 | INFO     | si_vol.data.loader |   254 bars
+  [21:53:50.200]   F1: 398 bars
+  [21:53:50.200]   F2: 390 bars
+  [21:53:50.200]   F0: 254 bars
+  [21:53:50.200] ← OHLCV downloaded: 3 contracts (7.254s)
+
+─── STEP 4/33: Volatility Metrics ────────────────────────────────────────────────────────────
+  [21:53:50.200] → Starting Volatility Metrics
+2026-05-28 21:53:50 | INFO     | __main__ | -- Computing volatility metrics --
+  [21:53:50.217]   F1.YZ_5d = 14.42%
+  [21:53:50.217]   F1.YZ_20d = 13.45%
+  [21:53:50.217]   F1.YZ_60d = 14.50%
+  [21:53:50.217]   F1.CC_5d = 16.97%
+  [21:53:50.217]   F1.CC_20d = 15.67%
+  [21:53:50.217]   F1.CC_60d = 15.15%
+  [21:53:50.217]   F2.YZ_5d = 14.94%
+  [21:53:50.217]   F2.YZ_20d = 13.43%
+  [21:53:50.217]   F2.YZ_60d = 14.19%
+  [21:53:50.217]   F2.CC_5d = 15.75%
+  [21:53:50.217]   F2.CC_20d = 14.97%
+  [21:53:50.217]   F2.CC_60d = 14.65%
+  [21:53:50.217] ← vol_data computed (0.017s)
+           contracts: ['F0', 'F1', 'F2']
+
+─── STEP 5/33: Semivar Asymmetry ────────────────────────────────────────────────────────────
+  [21:53:50.217] → Starting Semivar Asymmetry
+  [21:53:50.217]   label=None, ratio=None
+  [21:53:50.217] ← semivar_asymmetry computed (0.000s)
+
+─── STEP 6/33: Percentile Ranks ────────────────────────────────────────────────────────────
+  [21:53:50.217] → Starting Percentile Ranks
+  [21:53:50.217]   F1_YZ_5d_pct_250d = 62.4
+  [21:53:50.217]   F1_YZ_20d_pct_250d = 47.6
+  [21:53:50.217]   pct_rank_inversion: {'pct_rank_inversion': False, 'inversion_type': 'none', 'short_window': '5d', 'long_window': '20d', 'val_short': 0.144246, 'val_long': 0.134484, 'pct_short': 62.4, 'pct_long': 47.599999999999994}
+  [21:53:50.217] ← percentile_ranks computed (0.000s)
+
+─── STEP 7/33: Rate of Change ────────────────────────────────────────────────────────────
+  [21:53:50.217] → Starting Rate of Change
+  [21:53:50.217]   F1_YZ_5d_roc_5d_pct = -2.70
+  [21:53:50.217]   F1_YZ_5d_roc_10d_pct = 31.80
+  [21:53:50.217]   F1_YZ_5d_roc_20d_pct = -1.70
+  [21:53:50.217]   F1_YZ_20d_roc_5d_pct = -0.30
+  [21:53:50.217]   F1_YZ_20d_roc_10d_pct = 1.70
+  [21:53:50.217]   F1_YZ_20d_roc_20d_pct = 3.40
+  [21:53:50.217]   momentum_5d_vs_20d = mixed_cooling_with_recent_spike
+  [21:53:50.217] ← rate_of_change computed (0.000s)
+
+─── STEP 8/33: Load Previous State ────────────────────────────────────────────────────────────
+  [21:53:50.217] → Starting Load Previous State
+2026-05-28 21:53:50 | INFO     | __main__ | Loaded previous regime: level=normal, dynamics=stable
+  [21:53:50.218]   regime: level=normal, dynamics=stable
+  [21:53:50.218] ← previous state loaded (0.001s)
+
+─── STEP 9/33: Regime Classification ────────────────────────────────────────────────────────────
+  [21:53:50.218] → Starting Regime Classification
+  [21:53:50.218]   level=normal, dynamics=stable
+  [21:53:50.218] ← regime classified (0.000s)
+
+─── STEP 10/33: Rogers-Satchell Daily Variance ────────────────────────────────────────────────────────────
+  [21:53:50.218] → Starting Rogers-Satchell Daily Variance
+  [21:53:50.219]   RS daily var = Series, len=398
+  [21:53:50.219] ← RS computed (0.000s)
+
+─── STEP 11/33: Cross-Contract Spreads/Ratios ────────────────────────────────────────────────────────────
+  [21:53:50.219] → Starting Cross-Contract Spreads/Ratios
+  [21:53:50.219]   spread_5d=-0.0051, ratio_5d=0.9656
+  [21:53:50.219]   spread_20d=0.0002, ratio_20d=1.0012
+  [21:53:50.219]   spread_60d=0.0031, ratio_60d=1.022
+  [21:53:50.219]   spread_250d=-0.0034, ratio_250d=0.9776
+  [21:53:50.219] ← cross-contract metrics computed (0.000s)
+
+─── STEP 12/33: Basis Calculation ────────────────────────────────────────────────────────────
+  [21:53:50.219] → Starting Basis Calculation
+  [21:53:50.223]   aligned_bars=376, basis_vol_5=0.016567, basis_vol_20=0.013886
+  [21:53:50.223] ← basis computed (0.004s)
+
+─── STEP 13/33: Volume Analysis ────────────────────────────────────────────────────────────
+  [21:53:50.223] → Starting Volume Analysis
+  [21:53:50.224]   vol5_F1=1681672.2, vol5_F2=212034.6, ratio=7.9311
+  [21:53:50.224]   f2_reliability=high
+  [21:53:50.224] ← volume analysis computed (0.002s)
+
+─── STEP 14/33: Calendar RV FMB ────────────────────────────────────────────────────────────
+  [21:53:50.224] → Starting Calendar RV FMB
+  [21:53:50.224]   YZ_20d_F1=0.134484, YZ_20d_F2=0.134329, FMB=0.0002
+  [21:53:50.224] ← cal_rv_fmb computed (0.000s)
+
+─── STEP 15/33: Front-Specific Stress ────────────────────────────────────────────────────────────
+  [21:53:50.224] → Starting Front-Specific Stress
+  [21:53:50.224]   stress_val=-0.3846, label=normal
+  [21:53:50.224] ← stress computed (0.000s)
+
+─── STEP 16/33: Gap Analysis ────────────────────────────────────────────────────────────
+  [21:53:50.224] → Starting Gap Analysis
+  [21:53:50.246]   F0_expired: ['5d', '20d', '60d']
+  [21:53:50.247]   F1_current: ['5d', '20d', '60d']
+  [21:53:50.247]   F2_next: ['5d', '20d', '60d']
+  [21:53:50.247] ← gap analysis computed (0.022s)
+
+─── STEP 17/33: HAR-RV Analysis ────────────────────────────────────────────────────────────
+  [21:53:50.247] → Starting HAR-RV Analysis
+2026-05-28 21:53:50 | INFO     | __main__ | -- Computing HAR-RV analysis (OLS, PI, Conformal, QR) --
+  [21:53:50.367]   OLS raw: R²=0.0209, betas_plausible=False
+  [21:53:50.367]   OLS log: R²=0.1357, betas_plausible=False
+  [21:53:50.367]   QR-OLS divergence: 42.42% [flagged=True]
+  [21:53:50.367] ← har_analysis computed (0.121s)
+
+─── STEP 18/33: RV Forecasts ────────────────────────────────────────────────────────────
+  [21:53:50.367] → Starting RV Forecasts
+  [21:53:50.389]   to_nearest_thu_1845: HAR=0.21256, EWMA=0.134506
+  [21:53:50.389]     consensus=degraded_HAR_OLS_significantly_higher, selected=EWMA_selected_HAR_unreliable(betas_plausible=False; R²<0.15; Jensen_correction=9.8pp>3.0pp)
+  [21:53:50.389]   to_next_thu_1845: HAR=0.123096, EWMA=0.134771
+  [21:53:50.389]     consensus=degraded_mild_disagreement, selected=EWMA_selected_HAR_unreliable(betas_plausible=False)
+  [21:53:50.389]   ewma_yz20d_identity.nearest: True (rel_diff=0.000167)
+  [21:53:50.389]   ewma_yz20d_identity.next: True (rel_diff=0.002138)
+  [21:53:50.389] ← rv_forecasts computed (0.022s)
+
+─── STEP 19/33: Samuelson Daily ────────────────────────────────────────────────────────────
+  [21:53:50.389] → Starting Samuelson Daily
+2026-05-28 21:53:50 | DEBUG    | si_vol.analytics.samuelson | K.5 monotonicity fix: DTE_2 mean_vol 0.1383 > DTE_1 0.1284 → parametric 0.2640
+2026-05-28 21:53:50 | DEBUG    | si_vol.analytics.samuelson | K.5: monotonicity violation at DTE_6 but no parametric fallback
+2026-05-28 21:53:50 | DEBUG    | si_vol.analytics.samuelson | K.5 monotonicity fix: DTE_7 mean_vol 0.1544 > DTE_6 0.1329 → parametric 0.1411
+2026-05-28 21:53:50 | DEBUG    | si_vol.analytics.samuelson | K.5: monotonicity violation at DTE_8 but no parametric fallback
+  [21:53:50.421]   status=normal_for_dte, z_score=0.36
+  [21:53:50.421] ← samuelson computed (0.032s)
+
+─── STEP 20/33: Volume Ratio Historical ────────────────────────────────────────────────────────────
+  [21:53:50.421] → Starting Volume Ratio Historical
+  [21:53:50.473]   z_vs_history=-0.61
+  [21:53:50.473] ← volume_ratio_historical computed (0.053s)
+
+─── STEP 21/33: Gap Regime Analysis ────────────────────────────────────────────────────────────
+  [21:53:50.473] → Starting Gap Regime Analysis
+  [21:53:50.473]   emerging=True, regime_type=gradual_buildup
+  [21:53:50.473]   F2_gap: freq_5d=14.5, leading_signal=True
+  [21:53:50.473] ← gap_regime_analysis computed (0.000s)
+
+─── STEP 22/33: HAR Model Quality ────────────────────────────────────────────────────────────
+  [21:53:50.473] → Starting HAR Model Quality
+  [21:53:50.474]   model_reliability=unreliable, is_reliable=False
+  [21:53:50.474] ← HAR model quality assessed (0.000s)
+
+─── STEP 23/33: State Labels (Preliminary) ────────────────────────────────────────────────────────────
+  [21:53:50.474] → Starting State Labels (Preliminary)
+  [21:53:50.474]   regime=normal_stable, market=tense
+  [21:53:50.474] ← state_labels (preliminary) computed (0.000s)
+
+─── STEP 24/33: Data Quality Warnings ────────────────────────────────────────────────────────────
+  [21:53:50.474] → Starting Data Quality Warnings
+  [21:53:50.474]   GAP_REGIME_EMERGING: info
+  [21:53:50.474]   INSUFFICIENT_DATA: critical
+  [21:53:50.474]   LOW_R_SQUARED_LOG: critical
+  [21:53:50.474]   HAR_BETAS_IMPLAUSIBLE_LOG: warning
+  [21:53:50.474]   LOW_R_SQUARED_RAW: critical
+  [21:53:50.474]   HAR_BETAS_IMPLAUSIBLE_RAW: warning
+  [21:53:50.474] ← 6 DQ warnings (0.000s)
+
+─── STEP 25/33: State Labels (Final) ────────────────────────────────────────────────────────────
+  [21:53:50.474] → Starting State Labels (Final)
+  [21:53:50.474]   regime=normal_stable, strategy=cautious
+  [21:53:50.474]   confidence=low, market=tense
+  [21:53:50.474] ← state_labels (final) computed (0.000s)
+
+─── STEP 26/33: Distribution Classification ────────────────────────────────────────────────────────────
+  [21:53:50.474] → Starting Distribution Classification
+  [21:53:50.474]   skew_5d=left, skew_20d=left
+  [21:53:50.474] ← distribution_classification computed (0.000s)
+
+─── STEP 27/33: Cross-Contract Block Assembly ────────────────────────────────────────────────────────────
+  [21:53:50.474] → Starting Cross-Contract Block Assembly
+  [21:53:50.474]   term_structure=backwardation
+  [21:53:50.474] ← cross_contract_metrics assembled (0.000s)
+
+─── STEP 28/33: Session Timing ────────────────────────────────────────────────────────────
+  [21:53:50.474] → Starting Session Timing
+  [21:53:50.474]   session_status=intraday, minutes_until_close=1071
+  [21:53:50.474] ← session timing computed (0.000s)
+
+─── STEP 29/33: Assemble Output Dict ────────────────────────────────────────────────────────────
+  [21:53:50.474] → Starting Assemble Output Dict
+  [21:53:50.474]   output dict keys: 18
+  [21:53:50.474] ← output dict assembled (0.000s)
+
+─── STEP 30/33: Save JSON ────────────────────────────────────────────────────────────
+  [21:53:50.474] → Starting Save JSON
+2026-05-28 21:53:50 | INFO     | __main__ | JSON saved: data/output/si_vol_analytics_320_20260529_005334.json
+  [21:53:50.476]   path=si_vol_analytics_320_20260529_005334.json, size=45.3 KB
+  [21:53:50.476] ← JSON saved (0.002s)
+
+─── STEP 31/33: Self-Tests ────────────────────────────────────────────────────────────
+  [21:53:50.476] → Starting Self-Tests
+2026-05-28 21:53:50 | INFO     | __main__ | All self-tests passed.
+  [21:53:50.476] ← All self-tests PASSED (0.000s)
+
+─── STEP 32/33: Dashboard ────────────────────────────────────────────────────────────
+  [21:53:50.476] → Starting Dashboard
+2026-05-28 21:53:50 | DEBUG    | matplotlib | matplotlib data path: /home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data
+2026-05-28 21:53:50 | DEBUG    | matplotlib | CONFIGDIR=/home/z/.config/matplotlib
+2026-05-28 21:53:50 | DEBUG    | matplotlib | interactive is False
+2026-05-28 21:53:50 | DEBUG    | matplotlib | platform is linux
+2026-05-28 21:53:50 | DEBUG    | matplotlib | CACHEDIR=/home/z/.cache/matplotlib
+2026-05-28 21:53:50 | DEBUG    | matplotlib.font_manager | Using fontManager instance from /home/z/.cache/matplotlib/fontlist-v390.json
+2026-05-28 21:53:51 | DEBUG    | matplotlib.pyplot | Loaded backend Agg version v2.2.
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: Matching sans\-serif:style=normal:variant=normal:weight=normal:stretch=normal:size=10.0.
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSansDisplay.ttf', name='DejaVu Sans Display', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizOneSymReg.ttf', name='STIXSizeOneSym', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizFiveSymReg.ttf', name='STIXSizeFiveSym', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/cmtt10.ttf', name='cmtt10', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizThreeSymBol.ttf', name='STIXSizeThreeSym', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSerif-BoldItalic.ttf', name='DejaVu Serif', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXNonUni.ttf', name='STIXNonUnicode', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXNonUniBol.ttf', name='STIXNonUnicode', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans-BoldOblique.ttf', name='DejaVu Sans', style='oblique', variant='normal', weight=700, stretch='normal', size='scalable')) = 1.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSerifDisplay.ttf', name='DejaVu Serif Display', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans-Oblique.ttf', name='DejaVu Sans', style='oblique', variant='normal', weight=400, stretch='normal', size='scalable')) = 1.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSansMono-BoldOblique.ttf', name='DejaVu Sans Mono', style='oblique', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/cmss10.ttf', name='cmss10', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizFourSymReg.ttf', name='STIXSizeFourSym', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSansMono.ttf', name='DejaVu Sans Mono', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizTwoSymBol.ttf', name='STIXSizeTwoSym', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneralBolIta.ttf', name='STIXGeneral', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizOneSymBol.ttf', name='STIXSizeOneSym', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/cmb10.ttf', name='cmb10', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans-Bold.ttf', name='DejaVu Sans', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 0.33499999999999996
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSerif-Italic.ttf', name='DejaVu Serif', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneralBol.ttf', name='STIXGeneral', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSerif.ttf', name='DejaVu Serif', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneralItalic.ttf', name='STIXGeneral', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXNonUniBolIta.ttf', name='STIXNonUnicode', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/cmex10.ttf', name='cmex10', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSerif-Bold.ttf', name='DejaVu Serif', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneral.ttf', name='STIXGeneral', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf', name='DejaVu Sans', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 0.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSansMono-Bold.ttf', name='DejaVu Sans Mono', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXNonUniIta.ttf', name='STIXNonUnicode', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizFourSymBol.ttf', name='STIXSizeFourSym', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/cmr10.ttf', name='cmr10', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizThreeSymReg.ttf', name='STIXSizeThreeSym', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizTwoSymReg.ttf', name='STIXSizeTwoSym', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/cmsy10.ttf', name='cmsy10', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/cmmi10.ttf', name='cmmi10', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSansMono-Oblique.ttf', name='DejaVu Sans Mono', style='oblique', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf', name='Liberation Mono', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWBookman-LightItalic.otf', name='URW Bookman', style='italic', variant='normal', weight=300, stretch='normal', size='scalable')) = 11.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-Medium.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=500, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSerifBold.ttf', name='FreeSerif', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf', name='Liberation Mono', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeMonoBoldOblique.ttf', name='FreeMono', style='oblique', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-Regular.ttf', name='Sarasa Mono SC', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusRoman-BoldItalic.otf', name='Nimbus Roman', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc', name='WenQuanYi Zen Hei', style='normal', variant='normal', weight=500, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/lxgw-wenkai/LXGWWenKai-Regular.ttf', name='LXGW WenKai', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSansBold.ttf', name='FreeSans', style='normal', variant='normal', weight=600, stretch='normal', size='scalable')) = 10.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/P052-Italic.otf', name='P052', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/tlwg/Loma.otf', name='Loma', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/D050000L.otf', name='D050000L', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeMono.ttf', name='FreeMono', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/english/Carlito-Bold.ttf', name='Carlito', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/P052-Bold.otf', name='P052', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/libreoffice/opens___.ttf', name='OpenSymbol', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf', name='IPAGothic', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-Bold.otf', name='Nimbus Sans Narrow', style='normal', variant='normal', weight=700, stretch='condensed', size='scalable')) = 10.535
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/unifont/unifont_upper.otf', name='Unifont Upper', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf', name='DejaVu Sans Mono', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSans-BoldItalic.otf', name='Nimbus Sans', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf', name='DejaVu Serif', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/unifont/unifont_upper_sample.otf', name='Unifont Sample', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-Black.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=900, stretch='normal', size='scalable')) = 10.525
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/unifont/unifont.otf', name='Unifont', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/LiberationSans-Regular.ttf', name='Liberation Sans', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf', name='Liberation Serif', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-Bold.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/ipafont-gothic/ipagp.ttf', name='IPAPGothic', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-ExtraLight.ttf', name='Sarasa Mono SC', style='normal', variant='normal', weight=200, stretch='normal', size='scalable')) = 10.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/tlwg/Loma-Oblique.otf', name='Loma', style='oblique', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-VariableFont_wght.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=200, stretch='normal', size='scalable')) = 10.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSansBoldOblique.ttf', name='FreeSans', style='oblique', variant='normal', weight=600, stretch='normal', size='scalable')) = 11.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-LightItalic.ttf', name='Sarasa Mono SC', style='italic', variant='normal', weight=300, stretch='normal', size='scalable')) = 11.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/fonts-japanese-gothic.ttf', name='IPAGothic', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf', name='Liberation Sans', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusRoman-Italic.otf', name='Nimbus Roman', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSans-Italic.otf', name='Nimbus Sans', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWBookman-Demi.otf', name='URW Bookman', style='normal', variant='normal', weight=600, stretch='normal', size='scalable')) = 10.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWGothic-DemiOblique.otf', name='URW Gothic', style='oblique', variant='normal', weight=600, stretch='normal', size='scalable')) = 11.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-Bold.ttf', name='Sarasa Mono SC', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-BoldOblique.otf', name='Nimbus Sans Narrow', style='oblique', variant='normal', weight=700, stretch='condensed', size='scalable')) = 11.535
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationMono-BoldItalic.ttf', name='Liberation Mono', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusRoman-Bold.otf', name='Nimbus Roman', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf', name='Liberation Sans', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/english/Carlito-Italic.ttf', name='Carlito', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationMono-Italic.ttf', name='Liberation Mono', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSerif.ttf', name='FreeSerif', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', name='DejaVu Sans', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 0.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf', name='Liberation Serif', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/lxgw-wenkai/LXGWWenKaiMono-Regular.ttf', name='LXGW WenKai Mono', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-BoldItalic.ttf', name='Sarasa Mono SC', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/P052-BoldItalic.otf', name='P052', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-Light.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=300, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/unifont/unifont_sample.otf', name='Unifont Sample', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/lxgw-wenkai/LXGWWenKai-Medium.ttf', name='LXGW WenKai', style='normal', variant='normal', weight=500, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/C059-Italic.otf', name='C059', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-Regular.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSans-Bold.otf', name='Nimbus Sans', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSans.ttf', name='FreeSans', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/LiberationSerif-Regular.ttf', name='Liberation Serif', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/StandardSymbolsPS.otf', name='Standard Symbols PS', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusMonoPS-Bold.otf', name='Nimbus Mono PS', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/lxgw-wenkai/LXGWWenKai-Light.ttf', name='LXGW WenKai', style='normal', variant='normal', weight=300, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusRoman-Regular.otf', name='Nimbus Roman', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeMonoOblique.ttf', name='FreeMono', style='oblique', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusMonoPS-Regular.otf', name='Nimbus Mono PS', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/P052-Roman.otf', name='P052', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/tlwg/Loma-Bold.otf', name='Loma', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWGothic-BookOblique.otf', name='URW Gothic', style='oblique', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWGothic-Demi.otf', name='URW Gothic', style='normal', variant='normal', weight=600, stretch='normal', size='scalable')) = 10.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/unifont/unifont_jp_sample.otf', name='Unifont Sample', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSerif-BoldItalic.ttf', name='Liberation Serif', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-Italic.ttf', name='Sarasa Mono SC', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusMonoPS-Italic.otf', name='Nimbus Mono PS', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/unifont/unifont_jp.otf', name='Unifont-JP', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeMonoBold.ttf', name='FreeMono', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/lxgw-wenkai/LXGWWenKaiMono-Medium.ttf', name='LXGW WenKai Mono', style='normal', variant='normal', weight=500, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/C059-Roman.otf', name='C059', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf', name='DejaVu Serif', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-SemiBold.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=600, stretch='normal', size='scalable')) = 10.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/lxgw-wenkai/LXGWWenKaiMono-Light.ttf', name='LXGW WenKai Mono', style='normal', variant='normal', weight=300, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWBookman-DemiItalic.otf', name='URW Bookman', style='italic', variant='normal', weight=600, stretch='normal', size='scalable')) = 11.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWBookman-Light.otf', name='URW Bookman', style='normal', variant='normal', weight=300, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf', name='Nimbus Sans', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/english/Carlito-BoldItalic.ttf', name='Carlito', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf', name='Liberation Sans', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/unifont/unifont_csur.otf', name='Unifont CSUR', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/Z003-MediumItalic.otf', name='Z003', style='italic', variant='normal', weight=500, stretch='normal', size='scalable')) = 11.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSerifItalic.ttf', name='FreeSerif', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-SemiBoldItalic.ttf', name='Sarasa Mono SC', style='italic', variant='normal', weight=600, stretch='normal', size='scalable')) = 11.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-Light.ttf', name='Sarasa Mono SC', style='normal', variant='normal', weight=300, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/C059-BdIta.otf', name='C059', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', name='DejaVu Sans', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 0.33499999999999996
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-Oblique.otf', name='Nimbus Sans Narrow', style='oblique', variant='normal', weight=400, stretch='condensed', size='scalable')) = 11.25
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/japanese/fonts-japanese-gothic.ttf', name='IPAGothic', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWGothic-Book.otf', name='URW Gothic', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-Regular.otf', name='Nimbus Sans Narrow', style='normal', variant='normal', weight=400, stretch='condensed', size='scalable')) = 10.25
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf', name='Liberation Sans', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf', name='DejaVu Sans Mono', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Oblique.ttf', name='DejaVu Sans Mono', style='oblique', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusMonoPS-BoldItalic.otf', name='Nimbus Mono PS', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSansMono-BoldOblique.ttf', name='DejaVu Sans Mono', style='oblique', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf', name='Liberation Serif', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-ExtraLightItalic.ttf', name='Sarasa Mono SC', style='italic', variant='normal', weight=200, stretch='normal', size='scalable')) = 11.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/tlwg/Loma-BoldOblique.otf', name='Loma', style='oblique', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-ExtraLight.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=250, stretch='normal', size='scalable')) = 10.1925
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/LiberationMono-Regular.ttf', name='Liberation Mono', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-ExtraBold.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=800, stretch='normal', size='scalable')) = 10.43
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSansOblique.ttf', name='FreeSans', style='oblique', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/C059-Bold.otf', name='C059', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-SemiBold.ttf', name='Sarasa Mono SC', style='normal', variant='normal', weight=600, stretch='normal', size='scalable')) = 10.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSerifBoldItalic.ttf', name='FreeSerif', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/english/Carlito-Regular.ttf', name='Carlito', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: Matching sans\-serif:style=normal:variant=normal:weight=normal:stretch=normal:size=10.0 to DejaVu Sans ('/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf') with score of 0.050000.
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: Matching sans\-serif:style=normal:variant=normal:weight=normal:stretch=normal:size=12.0.
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSansDisplay.ttf', name='DejaVu Sans Display', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizOneSymReg.ttf', name='STIXSizeOneSym', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizFiveSymReg.ttf', name='STIXSizeFiveSym', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/cmtt10.ttf', name='cmtt10', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizThreeSymBol.ttf', name='STIXSizeThreeSym', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSerif-BoldItalic.ttf', name='DejaVu Serif', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXNonUni.ttf', name='STIXNonUnicode', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXNonUniBol.ttf', name='STIXNonUnicode', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans-BoldOblique.ttf', name='DejaVu Sans', style='oblique', variant='normal', weight=700, stretch='normal', size='scalable')) = 1.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSerifDisplay.ttf', name='DejaVu Serif Display', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans-Oblique.ttf', name='DejaVu Sans', style='oblique', variant='normal', weight=400, stretch='normal', size='scalable')) = 1.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSansMono-BoldOblique.ttf', name='DejaVu Sans Mono', style='oblique', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/cmss10.ttf', name='cmss10', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizFourSymReg.ttf', name='STIXSizeFourSym', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSansMono.ttf', name='DejaVu Sans Mono', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizTwoSymBol.ttf', name='STIXSizeTwoSym', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneralBolIta.ttf', name='STIXGeneral', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizOneSymBol.ttf', name='STIXSizeOneSym', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/cmb10.ttf', name='cmb10', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans-Bold.ttf', name='DejaVu Sans', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 0.33499999999999996
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSerif-Italic.ttf', name='DejaVu Serif', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneralBol.ttf', name='STIXGeneral', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSerif.ttf', name='DejaVu Serif', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneralItalic.ttf', name='STIXGeneral', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXNonUniBolIta.ttf', name='STIXNonUnicode', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/cmex10.ttf', name='cmex10', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSerif-Bold.ttf', name='DejaVu Serif', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneral.ttf', name='STIXGeneral', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf', name='DejaVu Sans', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 0.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSansMono-Bold.ttf', name='DejaVu Sans Mono', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXNonUniIta.ttf', name='STIXNonUnicode', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizFourSymBol.ttf', name='STIXSizeFourSym', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/cmr10.ttf', name='cmr10', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizThreeSymReg.ttf', name='STIXSizeThreeSym', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizTwoSymReg.ttf', name='STIXSizeTwoSym', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/cmsy10.ttf', name='cmsy10', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/cmmi10.ttf', name='cmmi10', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSansMono-Oblique.ttf', name='DejaVu Sans Mono', style='oblique', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf', name='Liberation Mono', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWBookman-LightItalic.otf', name='URW Bookman', style='italic', variant='normal', weight=300, stretch='normal', size='scalable')) = 11.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-Medium.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=500, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSerifBold.ttf', name='FreeSerif', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf', name='Liberation Mono', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeMonoBoldOblique.ttf', name='FreeMono', style='oblique', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-Regular.ttf', name='Sarasa Mono SC', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusRoman-BoldItalic.otf', name='Nimbus Roman', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc', name='WenQuanYi Zen Hei', style='normal', variant='normal', weight=500, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/lxgw-wenkai/LXGWWenKai-Regular.ttf', name='LXGW WenKai', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSansBold.ttf', name='FreeSans', style='normal', variant='normal', weight=600, stretch='normal', size='scalable')) = 10.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/P052-Italic.otf', name='P052', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/tlwg/Loma.otf', name='Loma', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/D050000L.otf', name='D050000L', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeMono.ttf', name='FreeMono', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/english/Carlito-Bold.ttf', name='Carlito', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/P052-Bold.otf', name='P052', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/libreoffice/opens___.ttf', name='OpenSymbol', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf', name='IPAGothic', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-Bold.otf', name='Nimbus Sans Narrow', style='normal', variant='normal', weight=700, stretch='condensed', size='scalable')) = 10.535
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/unifont/unifont_upper.otf', name='Unifont Upper', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf', name='DejaVu Sans Mono', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSans-BoldItalic.otf', name='Nimbus Sans', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf', name='DejaVu Serif', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/unifont/unifont_upper_sample.otf', name='Unifont Sample', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-Black.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=900, stretch='normal', size='scalable')) = 10.525
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/unifont/unifont.otf', name='Unifont', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/LiberationSans-Regular.ttf', name='Liberation Sans', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf', name='Liberation Serif', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-Bold.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/ipafont-gothic/ipagp.ttf', name='IPAPGothic', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-ExtraLight.ttf', name='Sarasa Mono SC', style='normal', variant='normal', weight=200, stretch='normal', size='scalable')) = 10.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/tlwg/Loma-Oblique.otf', name='Loma', style='oblique', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-VariableFont_wght.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=200, stretch='normal', size='scalable')) = 10.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSansBoldOblique.ttf', name='FreeSans', style='oblique', variant='normal', weight=600, stretch='normal', size='scalable')) = 11.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-LightItalic.ttf', name='Sarasa Mono SC', style='italic', variant='normal', weight=300, stretch='normal', size='scalable')) = 11.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/fonts-japanese-gothic.ttf', name='IPAGothic', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf', name='Liberation Sans', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusRoman-Italic.otf', name='Nimbus Roman', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSans-Italic.otf', name='Nimbus Sans', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWBookman-Demi.otf', name='URW Bookman', style='normal', variant='normal', weight=600, stretch='normal', size='scalable')) = 10.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWGothic-DemiOblique.otf', name='URW Gothic', style='oblique', variant='normal', weight=600, stretch='normal', size='scalable')) = 11.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-Bold.ttf', name='Sarasa Mono SC', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-BoldOblique.otf', name='Nimbus Sans Narrow', style='oblique', variant='normal', weight=700, stretch='condensed', size='scalable')) = 11.535
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationMono-BoldItalic.ttf', name='Liberation Mono', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusRoman-Bold.otf', name='Nimbus Roman', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf', name='Liberation Sans', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/english/Carlito-Italic.ttf', name='Carlito', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationMono-Italic.ttf', name='Liberation Mono', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSerif.ttf', name='FreeSerif', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', name='DejaVu Sans', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 0.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf', name='Liberation Serif', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/lxgw-wenkai/LXGWWenKaiMono-Regular.ttf', name='LXGW WenKai Mono', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-BoldItalic.ttf', name='Sarasa Mono SC', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/P052-BoldItalic.otf', name='P052', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-Light.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=300, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/unifont/unifont_sample.otf', name='Unifont Sample', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/lxgw-wenkai/LXGWWenKai-Medium.ttf', name='LXGW WenKai', style='normal', variant='normal', weight=500, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/C059-Italic.otf', name='C059', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-Regular.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSans-Bold.otf', name='Nimbus Sans', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSans.ttf', name='FreeSans', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/LiberationSerif-Regular.ttf', name='Liberation Serif', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/StandardSymbolsPS.otf', name='Standard Symbols PS', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusMonoPS-Bold.otf', name='Nimbus Mono PS', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/lxgw-wenkai/LXGWWenKai-Light.ttf', name='LXGW WenKai', style='normal', variant='normal', weight=300, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusRoman-Regular.otf', name='Nimbus Roman', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeMonoOblique.ttf', name='FreeMono', style='oblique', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusMonoPS-Regular.otf', name='Nimbus Mono PS', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/P052-Roman.otf', name='P052', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/tlwg/Loma-Bold.otf', name='Loma', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWGothic-BookOblique.otf', name='URW Gothic', style='oblique', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWGothic-Demi.otf', name='URW Gothic', style='normal', variant='normal', weight=600, stretch='normal', size='scalable')) = 10.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/unifont/unifont_jp_sample.otf', name='Unifont Sample', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSerif-BoldItalic.ttf', name='Liberation Serif', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-Italic.ttf', name='Sarasa Mono SC', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusMonoPS-Italic.otf', name='Nimbus Mono PS', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/unifont/unifont_jp.otf', name='Unifont-JP', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeMonoBold.ttf', name='FreeMono', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/lxgw-wenkai/LXGWWenKaiMono-Medium.ttf', name='LXGW WenKai Mono', style='normal', variant='normal', weight=500, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/C059-Roman.otf', name='C059', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf', name='DejaVu Serif', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-SemiBold.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=600, stretch='normal', size='scalable')) = 10.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/lxgw-wenkai/LXGWWenKaiMono-Light.ttf', name='LXGW WenKai Mono', style='normal', variant='normal', weight=300, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWBookman-DemiItalic.otf', name='URW Bookman', style='italic', variant='normal', weight=600, stretch='normal', size='scalable')) = 11.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWBookman-Light.otf', name='URW Bookman', style='normal', variant='normal', weight=300, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf', name='Nimbus Sans', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/english/Carlito-BoldItalic.ttf', name='Carlito', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf', name='Liberation Sans', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/unifont/unifont_csur.otf', name='Unifont CSUR', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/Z003-MediumItalic.otf', name='Z003', style='italic', variant='normal', weight=500, stretch='normal', size='scalable')) = 11.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSerifItalic.ttf', name='FreeSerif', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-SemiBoldItalic.ttf', name='Sarasa Mono SC', style='italic', variant='normal', weight=600, stretch='normal', size='scalable')) = 11.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-Light.ttf', name='Sarasa Mono SC', style='normal', variant='normal', weight=300, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/C059-BdIta.otf', name='C059', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', name='DejaVu Sans', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 0.33499999999999996
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-Oblique.otf', name='Nimbus Sans Narrow', style='oblique', variant='normal', weight=400, stretch='condensed', size='scalable')) = 11.25
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/japanese/fonts-japanese-gothic.ttf', name='IPAGothic', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWGothic-Book.otf', name='URW Gothic', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-Regular.otf', name='Nimbus Sans Narrow', style='normal', variant='normal', weight=400, stretch='condensed', size='scalable')) = 10.25
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf', name='Liberation Sans', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf', name='DejaVu Sans Mono', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Oblique.ttf', name='DejaVu Sans Mono', style='oblique', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusMonoPS-BoldItalic.otf', name='Nimbus Mono PS', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSansMono-BoldOblique.ttf', name='DejaVu Sans Mono', style='oblique', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf', name='Liberation Serif', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-ExtraLightItalic.ttf', name='Sarasa Mono SC', style='italic', variant='normal', weight=200, stretch='normal', size='scalable')) = 11.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/tlwg/Loma-BoldOblique.otf', name='Loma', style='oblique', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-ExtraLight.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=250, stretch='normal', size='scalable')) = 10.1925
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/LiberationMono-Regular.ttf', name='Liberation Mono', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-ExtraBold.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=800, stretch='normal', size='scalable')) = 10.43
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSansOblique.ttf', name='FreeSans', style='oblique', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/C059-Bold.otf', name='C059', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-SemiBold.ttf', name='Sarasa Mono SC', style='normal', variant='normal', weight=600, stretch='normal', size='scalable')) = 10.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSerifBoldItalic.ttf', name='FreeSerif', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/english/Carlito-Regular.ttf', name='Carlito', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: Matching sans\-serif:style=normal:variant=normal:weight=normal:stretch=normal:size=12.0 to DejaVu Sans ('/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf') with score of 0.050000.
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: Matching sans\-serif:style=normal:variant=normal:weight=bold:stretch=normal:size=14.0.
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSansDisplay.ttf', name='DejaVu Sans Display', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizOneSymReg.ttf', name='STIXSizeOneSym', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizFiveSymReg.ttf', name='STIXSizeFiveSym', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/cmtt10.ttf', name='cmtt10', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizThreeSymBol.ttf', name='STIXSizeThreeSym', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSerif-BoldItalic.ttf', name='DejaVu Serif', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXNonUni.ttf', name='STIXNonUnicode', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXNonUniBol.ttf', name='STIXNonUnicode', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans-BoldOblique.ttf', name='DejaVu Sans', style='oblique', variant='normal', weight=700, stretch='normal', size='scalable')) = 1.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSerifDisplay.ttf', name='DejaVu Serif Display', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans-Oblique.ttf', name='DejaVu Sans', style='oblique', variant='normal', weight=400, stretch='normal', size='scalable')) = 1.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSansMono-BoldOblique.ttf', name='DejaVu Sans Mono', style='oblique', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/cmss10.ttf', name='cmss10', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizFourSymReg.ttf', name='STIXSizeFourSym', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSansMono.ttf', name='DejaVu Sans Mono', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizTwoSymBol.ttf', name='STIXSizeTwoSym', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneralBolIta.ttf', name='STIXGeneral', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizOneSymBol.ttf', name='STIXSizeOneSym', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/cmb10.ttf', name='cmb10', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans-Bold.ttf', name='DejaVu Sans', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 0.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSerif-Italic.ttf', name='DejaVu Serif', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneralBol.ttf', name='STIXGeneral', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSerif.ttf', name='DejaVu Serif', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneralItalic.ttf', name='STIXGeneral', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXNonUniBolIta.ttf', name='STIXNonUnicode', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/cmex10.ttf', name='cmex10', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSerif-Bold.ttf', name='DejaVu Serif', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneral.ttf', name='STIXGeneral', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf', name='DejaVu Sans', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 0.33499999999999996
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSansMono-Bold.ttf', name='DejaVu Sans Mono', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXNonUniIta.ttf', name='STIXNonUnicode', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizFourSymBol.ttf', name='STIXSizeFourSym', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/cmr10.ttf', name='cmr10', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizThreeSymReg.ttf', name='STIXSizeThreeSym', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizTwoSymReg.ttf', name='STIXSizeTwoSym', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/cmsy10.ttf', name='cmsy10', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/cmmi10.ttf', name='cmmi10', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSansMono-Oblique.ttf', name='DejaVu Sans Mono', style='oblique', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf', name='Liberation Mono', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWBookman-LightItalic.otf', name='URW Bookman', style='italic', variant='normal', weight=300, stretch='normal', size='scalable')) = 11.43
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-Medium.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=500, stretch='normal', size='scalable')) = 10.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSerifBold.ttf', name='FreeSerif', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf', name='Liberation Mono', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeMonoBoldOblique.ttf', name='FreeMono', style='oblique', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-Regular.ttf', name='Sarasa Mono SC', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusRoman-BoldItalic.otf', name='Nimbus Roman', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc', name='WenQuanYi Zen Hei', style='normal', variant='normal', weight=500, stretch='normal', size='scalable')) = 10.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/lxgw-wenkai/LXGWWenKai-Regular.ttf', name='LXGW WenKai', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSansBold.ttf', name='FreeSans', style='normal', variant='normal', weight=600, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/P052-Italic.otf', name='P052', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/tlwg/Loma.otf', name='Loma', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/D050000L.otf', name='D050000L', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeMono.ttf', name='FreeMono', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/english/Carlito-Bold.ttf', name='Carlito', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/P052-Bold.otf', name='P052', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/libreoffice/opens___.ttf', name='OpenSymbol', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf', name='IPAGothic', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-Bold.otf', name='Nimbus Sans Narrow', style='normal', variant='normal', weight=700, stretch='condensed', size='scalable')) = 10.25
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/unifont/unifont_upper.otf', name='Unifont Upper', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf', name='DejaVu Sans Mono', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSans-BoldItalic.otf', name='Nimbus Sans', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf', name='DejaVu Serif', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/unifont/unifont_upper_sample.otf', name='Unifont Sample', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-Black.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=900, stretch='normal', size='scalable')) = 10.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/unifont/unifont.otf', name='Unifont', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/LiberationSans-Regular.ttf', name='Liberation Sans', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf', name='Liberation Serif', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-Bold.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/ipafont-gothic/ipagp.ttf', name='IPAPGothic', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-ExtraLight.ttf', name='Sarasa Mono SC', style='normal', variant='normal', weight=200, stretch='normal', size='scalable')) = 10.525
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/tlwg/Loma-Oblique.otf', name='Loma', style='oblique', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-VariableFont_wght.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=200, stretch='normal', size='scalable')) = 10.525
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSansBoldOblique.ttf', name='FreeSans', style='oblique', variant='normal', weight=600, stretch='normal', size='scalable')) = 11.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-LightItalic.ttf', name='Sarasa Mono SC', style='italic', variant='normal', weight=300, stretch='normal', size='scalable')) = 11.43
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/fonts-japanese-gothic.ttf', name='IPAGothic', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf', name='Liberation Sans', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusRoman-Italic.otf', name='Nimbus Roman', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSans-Italic.otf', name='Nimbus Sans', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWBookman-Demi.otf', name='URW Bookman', style='normal', variant='normal', weight=600, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWGothic-DemiOblique.otf', name='URW Gothic', style='oblique', variant='normal', weight=600, stretch='normal', size='scalable')) = 11.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-Bold.ttf', name='Sarasa Mono SC', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-BoldOblique.otf', name='Nimbus Sans Narrow', style='oblique', variant='normal', weight=700, stretch='condensed', size='scalable')) = 11.25
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationMono-BoldItalic.ttf', name='Liberation Mono', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusRoman-Bold.otf', name='Nimbus Roman', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf', name='Liberation Sans', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/english/Carlito-Italic.ttf', name='Carlito', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationMono-Italic.ttf', name='Liberation Mono', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSerif.ttf', name='FreeSerif', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', name='DejaVu Sans', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 0.33499999999999996
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf', name='Liberation Serif', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/lxgw-wenkai/LXGWWenKaiMono-Regular.ttf', name='LXGW WenKai Mono', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-BoldItalic.ttf', name='Sarasa Mono SC', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/P052-BoldItalic.otf', name='P052', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-Light.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=300, stretch='normal', size='scalable')) = 10.43
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/unifont/unifont_sample.otf', name='Unifont Sample', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/lxgw-wenkai/LXGWWenKai-Medium.ttf', name='LXGW WenKai', style='normal', variant='normal', weight=500, stretch='normal', size='scalable')) = 10.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/C059-Italic.otf', name='C059', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-Regular.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSans-Bold.otf', name='Nimbus Sans', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSans.ttf', name='FreeSans', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/LiberationSerif-Regular.ttf', name='Liberation Serif', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/StandardSymbolsPS.otf', name='Standard Symbols PS', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusMonoPS-Bold.otf', name='Nimbus Mono PS', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/lxgw-wenkai/LXGWWenKai-Light.ttf', name='LXGW WenKai', style='normal', variant='normal', weight=300, stretch='normal', size='scalable')) = 10.43
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusRoman-Regular.otf', name='Nimbus Roman', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeMonoOblique.ttf', name='FreeMono', style='oblique', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusMonoPS-Regular.otf', name='Nimbus Mono PS', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/P052-Roman.otf', name='P052', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/tlwg/Loma-Bold.otf', name='Loma', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWGothic-BookOblique.otf', name='URW Gothic', style='oblique', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWGothic-Demi.otf', name='URW Gothic', style='normal', variant='normal', weight=600, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/unifont/unifont_jp_sample.otf', name='Unifont Sample', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSerif-BoldItalic.ttf', name='Liberation Serif', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-Italic.ttf', name='Sarasa Mono SC', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusMonoPS-Italic.otf', name='Nimbus Mono PS', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/unifont/unifont_jp.otf', name='Unifont-JP', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeMonoBold.ttf', name='FreeMono', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/lxgw-wenkai/LXGWWenKaiMono-Medium.ttf', name='LXGW WenKai Mono', style='normal', variant='normal', weight=500, stretch='normal', size='scalable')) = 10.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/C059-Roman.otf', name='C059', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf', name='DejaVu Serif', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-SemiBold.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=600, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/lxgw-wenkai/LXGWWenKaiMono-Light.ttf', name='LXGW WenKai Mono', style='normal', variant='normal', weight=300, stretch='normal', size='scalable')) = 10.43
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWBookman-DemiItalic.otf', name='URW Bookman', style='italic', variant='normal', weight=600, stretch='normal', size='scalable')) = 11.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWBookman-Light.otf', name='URW Bookman', style='normal', variant='normal', weight=300, stretch='normal', size='scalable')) = 10.43
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf', name='Nimbus Sans', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/english/Carlito-BoldItalic.ttf', name='Carlito', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf', name='Liberation Sans', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/unifont/unifont_csur.otf', name='Unifont CSUR', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/Z003-MediumItalic.otf', name='Z003', style='italic', variant='normal', weight=500, stretch='normal', size='scalable')) = 11.24
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSerifItalic.ttf', name='FreeSerif', style='italic', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-SemiBoldItalic.ttf', name='Sarasa Mono SC', style='italic', variant='normal', weight=600, stretch='normal', size='scalable')) = 11.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-Light.ttf', name='Sarasa Mono SC', style='normal', variant='normal', weight=300, stretch='normal', size='scalable')) = 10.43
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/C059-BdIta.otf', name='C059', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', name='DejaVu Sans', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 0.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-Oblique.otf', name='Nimbus Sans Narrow', style='oblique', variant='normal', weight=400, stretch='condensed', size='scalable')) = 11.535
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/japanese/fonts-japanese-gothic.ttf', name='IPAGothic', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/URWGothic-Book.otf', name='URW Gothic', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-Regular.otf', name='Nimbus Sans Narrow', style='normal', variant='normal', weight=400, stretch='condensed', size='scalable')) = 10.535
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf', name='Liberation Sans', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf', name='DejaVu Sans Mono', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Oblique.ttf', name='DejaVu Sans Mono', style='oblique', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/NimbusMonoPS-BoldItalic.otf', name='Nimbus Mono PS', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/dejavu/DejaVuSansMono-BoldOblique.ttf', name='DejaVu Sans Mono', style='oblique', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf', name='Liberation Serif', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-ExtraLightItalic.ttf', name='Sarasa Mono SC', style='italic', variant='normal', weight=200, stretch='normal', size='scalable')) = 11.525
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/tlwg/Loma-BoldOblique.otf', name='Loma', style='oblique', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-ExtraLight.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=250, stretch='normal', size='scalable')) = 10.4775
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/LiberationMono-Regular.ttf', name='Liberation Mono', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/noto-serif-sc/NotoSerifSC-ExtraBold.ttf', name='Noto Serif SC', style='normal', variant='normal', weight=800, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSansOblique.ttf', name='FreeSans', style='oblique', variant='normal', weight=400, stretch='normal', size='scalable')) = 11.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/opentype/urw-base35/C059-Bold.otf', name='C059', style='normal', variant='normal', weight=700, stretch='normal', size='scalable')) = 10.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/chinese/SarasaMonoSC-SemiBold.ttf', name='Sarasa Mono SC', style='normal', variant='normal', weight=600, stretch='normal', size='scalable')) = 10.145
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/freefont/FreeSerifBoldItalic.ttf', name='FreeSerif', style='italic', variant='normal', weight=700, stretch='normal', size='scalable')) = 11.05
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: score(FontEntry(fname='/usr/share/fonts/truetype/english/Carlito-Regular.ttf', name='Carlito', style='normal', variant='normal', weight=400, stretch='normal', size='scalable')) = 10.335
+2026-05-28 21:53:51 | DEBUG    | matplotlib.font_manager | findfont: Matching sans\-serif:style=normal:variant=normal:weight=bold:stretch=normal:size=14.0 to DejaVu Sans ('/home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans-Bold.ttf') with score of 0.050000.
+2026-05-28 21:53:51 | INFO     | si_vol.viz.dashboard | Dashboard saved: data/output/charts/analytics_dashboard_3.2.0.png
+  [21:53:51.817] ← dashboard saved (1.341s)
+
+─── STEP 33/33: Final ────────────────────────────────────────────────────────────
+  [21:53:51.817] → Starting Final
+2026-05-28 21:53:51 | INFO     | __main__ | Pipeline 3.2.0 complete. Artifacts: data/output/
+  [21:53:51.817]   Pipeline complete
+
+======================================================================
+  PIPELINE SUMMARY
+======================================================================
+  Contracts:
+    F0: SiH6 [expired(frozen)]
+    F1: SiM6 DTE=14td
+    F2: SiU6 DTE=79td
+  Volatility (F1):
+    YZ: 5d=14.42%, 20d=13.45%, 60d=14.50%, 250d=15.00%
+    CC: 5d=16.97%, 20d=15.67%, 60d=15.15%, 250d=13.29%
+    Semivar: N/A (ratio=N/A)
+    Skew: 5d=left, 20d=left
+  Forecast (nearest_thu 2026-06-04T18:45:00+03:00):
+    HAR_log: 21.26% [unreliable]
+    EWMA:    13.45%
+    Selected: 13.45% (EWMA_selected_HAR_unreliable(betas_plausible=False; R²<0.15; Jensen_correction=9.8pp>3.0pp))
+    Consensus: degraded_HAR_OLS_significantly_higher
+  Forecast (next_thu 2026-06-11T18:45:00+03:00):
+    HAR_log: 12.31% [unreliable]
+    EWMA:    13.48%
+    Selected: 13.48% (EWMA_selected_HAR_unreliable(betas_plausible=False))
+    Consensus: degraded_mild_disagreement
+  HAR Model:
+    raw: R²=0.0209, betas_plausible=False
+      β_1d=0.047, β_5d=0.157, β_20d=0.157
+    log: R²=0.1357, betas_plausible=False
+      β_1d=-0.083, β_5d=0.931, β_20d=-0.294
+    QR-OLS divergence: 42.42% [FLAGGED]
+      reason: right_skew_heavy_tail
+    k_multiplier: raw_68=0.5185, raw_90=0.8392, log_68=0.5924, log_90=0.8392
+    Jensen bias (nearest): 9.81pp [FLAGGED]
+    Jensen bias (next): 1.10pp
+  Data Quality:
+    Warnings: 6 (3 critical, 2 warning, 1 info)
+      GAP_REGIME_EMERGING: info
+      INSUFFICIENT_DATA: critical
+      LOW_R_SQUARED_LOG: critical
+      HAR_BETAS_IMPLAUSIBLE_LOG: warning
+      LOW_R_SQUARED_RAW: critical
+      HAR_BETAS_IMPLAUSIBLE_RAW: warning
+  State Labels:
+    vol_regime: normal_stable
+    overall_market_state: tense
+    strategy_hint: cautious
+    confidence_level: low
+    calendar_rv_direction_nearest: backwardation
+    calendar_rv_direction_next: flat
+  Anomalies:
+    pct_rank_inversion: False
+    yz_cc_inversion: F1_5d, F1_20d
+    ewma_yz20d_identity.nearest: true (rel_diff=0.000167)
+    ewma_yz20d_identity.next: true (rel_diff=0.002138)
+    calendar_rv_fmb_next: null
+
+======================================================================
+  Duration: 16.9 seconds
+  Steps completed: 33/33
+  Warnings seen: 0
+  Output: data/output/si_vol_analytics_320_20260529_005334.json
+======================================================================

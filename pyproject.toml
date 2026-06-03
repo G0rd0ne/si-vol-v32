@@ -1,0 +1,79 @@
+# si-vol-analytics v.3.2
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "si-vol-analytics"
+version = "3.2.0"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.24,<2.0",
+    "pandas>=2.0,<3.0",
+    "matplotlib>=3.7,<4.0",
+    "scipy>=1.10,<2.0",
+    "requests>=2.28,<3.0",
+    "pydantic>=2.0,<3.0",
+    "python-dotenv>=1.0,<2.0",
+    "typer>=0.12,<1.0",
+]
+
+[project.optional-dependencies]
+phase2 = ["apimoex>=1.4.0,<2.0"]
+dev = [
+    "responses>=0.24",
+    "pytest-cov>=4.1",
+    "pytest>=7.4",
+]
+
+[project.scripts]
+si-vol = "si_vol.pipeline.runner:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--tb=short -q"
+
+[tool.coverage.run]
+source = ["si_vol"]
+omit = [
+    "si_vol/viz/dashboard.py",
+    "si_vol/pipeline/summary.py",
+    "si_vol/viz/__init__.py",
+]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+skip_covered = true
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+ignore = [
+    "E701",  # Multiple statements on one line (colon) - legacy style from Chunks 1-7
+    "E702",  # Multiple statements on one line (semicolon) - legacy style from Chunks 1-7
+    "F401",  # Unused imports - legacy from Chunks 1-7, safe to ignore
+    "F841",  # Unused variables - legacy from Chunks 1-7 (basis_level, basis_log etc.)
+]
+
+[[tool.mypy.overrides]]
+module = [
+    "si_vol.analytics.*",
+    "si_vol.data.*",
+    "si_vol.estimators.*",
+    "si_vol.moex.*",
+    "si_vol.pipeline.metrics",
+    "si_vol.pipeline.forecasts",
+    "si_vol.pipeline.summary",
+    "si_vol.helpers",
+]
+ignore_errors = true

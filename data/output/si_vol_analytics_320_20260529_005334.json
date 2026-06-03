@@ -1,0 +1,1431 @@
+{
+  "meta": {
+    "schema_version": "3.2.0",
+    "engine_version": "dual_vol_engine_1.1.0",
+    "calculation_id": "dualvol_si_2026-05-29_v22b7c1",
+    "timezone": "Europe/Moscow",
+    "query_date": "2026-05-29",
+    "f1_trading_days": 398,
+    "generated_at": "2026-05-28T21:53:50.474221+00:00",
+    "generated_at_msk": "2026-05-29T00:53:50.474221+03:00",
+    "session_status": "intraday",
+    "session_close_time": "2026-05-29T18:45:00+03:00",
+    "minutes_until_close": 1071,
+    "llm_hint": "Data generated at 00:53 MSK. Session closes at 18:45 MSK — 1071 minutes remaining. Last bar is intraday (partial day). Treat daily metrics as preliminary.",
+    "yz_cc_relation_hint": "YZ_vs_CC: YZ_can_be_less_or_greater_than_CC. Cause: [low_overnight_variance_on_Si] + [short_window_k_weighting]. Status: mathematically_valid_estimator_property. Action: use_YZ_as_primary_efficient_vol; CC_as_reference_benchmark. Do_not_flag_as_calculation_error."
+  },
+  "contracts": {
+    "F0_expired": {
+      "ticker": "SiH6",
+      "expiry": "2026-03-19",
+      "days_since_expiry": 50,
+      "days_since_expiry_calendar": 71,
+      "is_frozen": true,
+      "frozen_reason": "expired_contract_all_windows_frozen"
+    },
+    "F1_current": {
+      "ticker": "SiM6",
+      "expiry": "2026-06-18",
+      "days_to_expiry": 14,
+      "days_to_expiry_calendar": 20
+    },
+    "F2_next": {
+      "ticker": "SiU6",
+      "expiry": "2026-09-17",
+      "days_to_expiry": 79,
+      "days_to_expiry_calendar": 111
+    }
+  },
+  "volume_analysis": {
+    "avg_volume_5d_F1": 1681672.2,
+    "volume_ratio_f1_f2": 7.9311,
+    "f2_reliability_label": "high"
+  },
+  "gap_regime_analysis": {
+    "emerging": true,
+    "regime_type": "gradual_buildup",
+    "confidence": "low",
+    "severity": "low",
+    "persistence_estimate": "uncertain, transition-detected",
+    "metrics": {
+      "frequency_pct_5d": 9.4,
+      "frequency_pct_20d": 7.1,
+      "frequency_pct_60d": 3.8,
+      "gap_5d": 9.4,
+      "gap_20d": 7.1,
+      "gap_60d": 3.8,
+      "ratio_5d_to_20d": 1.32,
+      "ratio_20d_to_60d": 1.87,
+      "acceleration_vs_60d": 2.47,
+      "percentile_rank_5d_vs_60d": 100.0,
+      "amplitude_avg_5d": 0.012239,
+      "amplitude_avg_60d": 0.01694,
+      "amplitude_ratio_5d_60d": 0.72,
+      "gap_clustering_autocorr": 0.079,
+      "gap_clustering_label": "low_clustering",
+      "directional_bias_label": "symmetric",
+      "up_gap_freq_5d": 5.1,
+      "down_gap_freq_5d": 4.3
+    },
+    "reason": "gap_5d=9.4% vs gap_20d=7.1% vs gap_60d=3.8% (accel=2.5x)",
+    "interpretation": "Постепенное нарастание (5d>20d>60d): плавный градиент 9.4%→7.1%→3.8%.",
+    "affected_strategies": [
+      "Iron Condor",
+      "Short Straddle",
+      "BWB"
+    ],
+    "recommendation": "Monitor position sizing",
+    "llm_hint": "Emerging gap regime: type='gradual_buildup', conf=low, sev=low. Pctl=100th.",
+    "regime_transition": {
+      "detected": true,
+      "strength": 1.0,
+      "gap_character": "frequent_small",
+      "from": {
+        "period": "60d",
+        "bias": "strong_downside_bias",
+        "freq": 3.8,
+        "amplitude": 0.01694
+      },
+      "to": {
+        "period": "5d",
+        "bias": "symmetric",
+        "freq": 9.4,
+        "amplitude": 0.012239
+      },
+      "intermediate": {
+        "period": "20d",
+        "bias": "symmetric",
+        "freq": 7.1
+      },
+      "strategic_implications": {
+        "short_gamma_risk": "moderate",
+        "strike_adjustment": "widen_put",
+        "theta_decay_assumption": "favorable",
+        "transition_confirmed_20d": true
+      }
+    },
+    "F2_gap_analysis": {
+      "frequency_pct_5d": 14.5,
+      "frequency_pct_20d": 9.5,
+      "frequency_pct_60d": 6.1,
+      "clustering_autocorr_5d": 0.185,
+      "clustering_label_5d": "moderate_clustering",
+      "directional_bias_label_5d": "symmetric",
+      "up_gap_freq_5d": 6.0,
+      "down_gap_freq_5d": 8.6,
+      "F2_leading_signal": true,
+      "cross_contract_divergence": "F2 gap frequency (14.5%) > F1 (9.4%) — F2 leading signal: regime transition may propagate to F1"
+    },
+    "enhanced_analysis": {
+      "clustering": "Low clustering: gaps are independent events.",
+      "amplitude": "Gap amplitude stable vs 60d baseline.",
+      "directional_bias": "Symmetric gaps: no directional preference."
+    }
+  },
+  "data_quality": {
+    "warnings": [
+      {
+        "code": "GAP_REGIME_EMERGING",
+        "severity": "info",
+        "message": "Emerging gap regime: gradual_buildup. Freqs: 5d=9.4%, 20d=7.1%, 60d=3.8%.",
+        "affected_strategies": [
+          "Iron Condor",
+          "Short Straddle",
+          "BWB"
+        ],
+        "regime_details": {
+          "emerging": true,
+          "regime_type": "gradual_buildup",
+          "confidence": "low",
+          "severity": "low",
+          "persistence_estimate": "uncertain, transition-detected",
+          "metrics": {
+            "frequency_pct_5d": 9.4,
+            "frequency_pct_20d": 7.1,
+            "frequency_pct_60d": 3.8,
+            "gap_5d": 9.4,
+            "gap_20d": 7.1,
+            "gap_60d": 3.8,
+            "ratio_5d_to_20d": 1.32,
+            "ratio_20d_to_60d": 1.87,
+            "acceleration_vs_60d": 2.47,
+            "percentile_rank_5d_vs_60d": 100.0,
+            "amplitude_avg_5d": 0.012239,
+            "amplitude_avg_60d": 0.01694,
+            "amplitude_ratio_5d_60d": 0.72,
+            "gap_clustering_autocorr": 0.079,
+            "gap_clustering_label": "low_clustering",
+            "directional_bias_label": "symmetric",
+            "up_gap_freq_5d": 5.1,
+            "down_gap_freq_5d": 4.3
+          },
+          "reason": "gap_5d=9.4% vs gap_20d=7.1% vs gap_60d=3.8% (accel=2.5x)",
+          "interpretation": "Постепенное нарастание (5d>20d>60d): плавный градиент 9.4%→7.1%→3.8%.",
+          "affected_strategies": [
+            "Iron Condor",
+            "Short Straddle",
+            "BWB"
+          ],
+          "recommendation": "Monitor position sizing",
+          "llm_hint": "Emerging gap regime: type='gradual_buildup', conf=low, sev=low. Pctl=100th.",
+          "regime_transition": {
+            "detected": true,
+            "strength": 1.0,
+            "gap_character": "frequent_small",
+            "from": {
+              "period": "60d",
+              "bias": "strong_downside_bias",
+              "freq": 3.8,
+              "amplitude": 0.01694
+            },
+            "to": {
+              "period": "5d",
+              "bias": "symmetric",
+              "freq": 9.4,
+              "amplitude": 0.012239
+            },
+            "intermediate": {
+              "period": "20d",
+              "bias": "symmetric",
+              "freq": 7.1
+            },
+            "strategic_implications": {
+              "short_gamma_risk": "moderate",
+              "strike_adjustment": "widen_put",
+              "theta_decay_assumption": "favorable",
+              "transition_confirmed_20d": true
+            }
+          },
+          "F2_gap_analysis": {
+            "frequency_pct_5d": 14.5,
+            "frequency_pct_20d": 9.5,
+            "frequency_pct_60d": 6.1,
+            "clustering_autocorr_5d": 0.185,
+            "clustering_label_5d": "moderate_clustering",
+            "directional_bias_label_5d": "symmetric",
+            "up_gap_freq_5d": 6.0,
+            "down_gap_freq_5d": 8.6,
+            "F2_leading_signal": true,
+            "cross_contract_divergence": "F2 gap frequency (14.5%) > F1 (9.4%) — F2 leading signal: regime transition may propagate to F1"
+          },
+          "enhanced_analysis": {
+            "clustering": "Low clustering: gaps are independent events.",
+            "amplitude": "Gap amplitude stable vs 60d baseline.",
+            "directional_bias": "Symmetric gaps: no directional preference."
+          }
+        }
+      },
+      {
+        "code": "INSUFFICIENT_DATA",
+        "severity": "critical",
+        "message": "F1 has only 398 trading days (< 500). Low statistical power: HAR coefficients unstable, R² unreliable. Expand dataset to ≥5 years for production-grade estimates.",
+        "affected_strategies": [
+          "All volatility-dependent"
+        ]
+      },
+      {
+        "code": "LOW_R_SQUARED_LOG",
+        "severity": "critical",
+        "message": "HAR-log R² = 0.136 (< 0.15). Model explains < 15% of RV variation — forecasts unreliable. Possible causes: insufficient data, structural breaks, or HAR misspecification. Do NOT trust point forecasts for premium analysis.",
+        "affected_strategies": [
+          "Calendar",
+          "Iron Condor",
+          "BWB"
+        ]
+      },
+      {
+        "code": "HAR_BETAS_IMPLAUSIBLE_LOG",
+        "severity": "warning",
+        "message": "HAR-log betas are implausible: negative beta(s) — violates RV persistence. Model may be overfitting noise or structurally misspecified.",
+        "affected_strategies": [
+          "All HAR-dependent"
+        ]
+      },
+      {
+        "code": "LOW_R_SQUARED_RAW",
+        "severity": "critical",
+        "message": "HAR-raw R² = 0.021 (< 0.15). Model explains < 15% of RV variation — forecasts unreliable. Possible causes: insufficient data, structural breaks, or HAR misspecification. Do NOT trust point forecasts for premium analysis.",
+        "affected_strategies": [
+          "Calendar",
+          "Iron Condor",
+          "BWB"
+        ]
+      },
+      {
+        "code": "HAR_BETAS_IMPLAUSIBLE_RAW",
+        "severity": "warning",
+        "message": "HAR-raw betas are implausible: beta sum = 0.361 outside [0.5, 1.5]. Model may be overfitting noise or structurally misspecified.",
+        "affected_strategies": [
+          "All HAR-dependent"
+        ]
+      }
+    ],
+    "aligned_bars_f1_f2": 376
+  },
+  "volatility": {
+    "F0_expired": {
+      "YZ_5d": {
+        "value": null,
+        "available": false,
+        "reason": "F0_expired_frozen",
+        "is_frozen": true,
+        "frozen_window": "5d"
+      },
+      "CC_5d": {
+        "value": null,
+        "available": false,
+        "reason": "F0_expired_frozen",
+        "is_frozen": true,
+        "frozen_window": "5d"
+      },
+      "YZ_20d": {
+        "value": null,
+        "available": false,
+        "reason": "F0_expired_frozen",
+        "is_frozen": true,
+        "frozen_window": "20d"
+      },
+      "CC_20d": {
+        "value": null,
+        "available": false,
+        "reason": "F0_expired_frozen",
+        "is_frozen": true,
+        "frozen_window": "20d"
+      },
+      "YZ_60d": {
+        "value": null,
+        "available": false,
+        "reason": "F0_expired_frozen",
+        "is_frozen": true,
+        "frozen_window": "60d"
+      },
+      "CC_60d": {
+        "value": null,
+        "available": false,
+        "reason": "F0_expired_frozen",
+        "is_frozen": true,
+        "frozen_window": "60d"
+      },
+      "YZ_250d": {
+        "value": null,
+        "available": false,
+        "reason": "F0_expired_frozen",
+        "is_frozen": true,
+        "frozen_window": "250d"
+      },
+      "CC_250d": {
+        "value": null,
+        "available": false,
+        "reason": "F0_expired_frozen",
+        "is_frozen": true,
+        "frozen_window": "250d"
+      },
+      "semivar_down_5d": {
+        "value": null,
+        "available": false,
+        "reason": "F0_expired_frozen",
+        "is_frozen": true
+      },
+      "semivar_up_5d": {
+        "value": null,
+        "available": false,
+        "reason": "F0_expired_frozen",
+        "is_frozen": true
+      },
+      "semivar_down_20d": {
+        "value": null,
+        "available": false,
+        "reason": "F0_expired_frozen",
+        "is_frozen": true
+      },
+      "semivar_up_20d": {
+        "value": null,
+        "available": false,
+        "reason": "F0_expired_frozen",
+        "is_frozen": true
+      },
+      "is_frozen": true,
+      "frozen_reason": "expired_contract_all_windows_frozen"
+    },
+    "F1_current": {
+      "YZ_5d": 0.144246,
+      "CC_5d": 0.169683,
+      "skew_5d": -1.4611,
+      "kurtosis_5d": 2.35,
+      "vol_of_vol_5d": 0.212229,
+      "YZ_20d": 0.134484,
+      "CC_20d": 0.156749,
+      "skew_20d": -0.5394,
+      "kurtosis_20d": -0.337,
+      "vol_of_vol_20d": 0.07177,
+      "YZ_60d": 0.145024,
+      "CC_60d": 0.151479,
+      "skew_60d": -0.1904,
+      "kurtosis_60d": -0.846,
+      "vol_of_vol_60d": 0.139344,
+      "YZ_250d": 0.150027,
+      "CC_250d": 0.132856,
+      "semivar_down_5d": null,
+      "semivar_up_5d": 0.075028,
+      "semivar_down_20d": 0.116439,
+      "semivar_up_20d": 0.066091,
+      "F1_YZ_5d_pct_250d": 62.4,
+      "F1_YZ_20d_pct_250d": 47.599999999999994,
+      "pct_rank_inversion": {
+        "pct_rank_inversion": false,
+        "inversion_type": "none",
+        "short_window": "5d",
+        "long_window": "20d",
+        "val_short": 0.144246,
+        "val_long": 0.134484,
+        "pct_short": 62.4,
+        "pct_long": 47.599999999999994
+      },
+      "yz_cc_inversion": {
+        "F1_5d": {
+          "same_horizon_inversion": true,
+          "yz_direction": "down",
+          "cc_direction": "up",
+          "YZ": 0.144246,
+          "CC": 0.169683
+        },
+        "F1_20d": {
+          "same_horizon_inversion": true,
+          "yz_direction": "down",
+          "cc_direction": "up",
+          "YZ": 0.134484,
+          "CC": 0.156749
+        },
+        "F1_cross_horizon": {
+          "cross_horizon_inversion": false,
+          "yz_trend": "up",
+          "cc_trend": "up"
+        }
+      }
+    },
+    "F2_next": {
+      "YZ_5d": 0.149387,
+      "CC_5d": 0.157479,
+      "skew_5d": -1.2375,
+      "kurtosis_5d": 1.563,
+      "vol_of_vol_5d": 0.209869,
+      "YZ_20d": 0.134329,
+      "CC_20d": 0.149722,
+      "skew_20d": -0.4401,
+      "kurtosis_20d": -0.354,
+      "vol_of_vol_20d": 0.068617,
+      "YZ_60d": 0.141906,
+      "CC_60d": 0.146456,
+      "skew_60d": 0.01,
+      "kurtosis_60d": -0.614,
+      "vol_of_vol_60d": 0.198211,
+      "YZ_250d": 0.153467,
+      "CC_250d": 0.13207,
+      "semivar_down_5d": 0.158798,
+      "semivar_up_5d": 0.064041,
+      "semivar_down_20d": 0.108315,
+      "semivar_up_20d": 0.062212
+    }
+  },
+  "samuelson_daily_short": {
+    "DTE_1": {
+      "mean_vol": 0.128434,
+      "std_bucket": 0.100343,
+      "p10": 0.043255,
+      "p90": 0.262527,
+      "n_obs": 11,
+      "reliability": "low",
+      "llm_hint": "Historical vol norm for DTE=1 (trading days). Use for tenor-matched IV comparison."
+    },
+    "DTE_2": {
+      "mean_vol": 0.264006,
+      "std_bucket": 0.16025,
+      "p10": 0.004237,
+      "p90": 0.29158,
+      "n_obs": 11,
+      "reliability": "parametric_smoothed",
+      "llm_hint": "Historical vol norm for DTE=2 (trading days). Use for tenor-matched IV comparison.",
+      "monotonicity_fix": "Original mean_vol=0.138274 violated monotonicity (higher than DTE_1=0.128434). Replaced with parametric curve value=0.264006. Original reliability was low."
+    },
+    "DTE_3": {
+      "mean_vol": 0.130287,
+      "std_bucket": 0.065144,
+      "p10": 0.039086,
+      "p90": 0.195431,
+      "n_obs": 0,
+      "reliability": "interpolated",
+      "llm_hint": "Interpolated between DTE_2 and DTE_4 (both real sources). Use with caution.",
+      "interpolation_note": "Direct linear interpolation: (2->4), no chained interpolation, no historical observations"
+    },
+    "DTE_4": {
+      "mean_vol": 0.1223,
+      "std_bucket": 0.07804,
+      "p10": 0.0074,
+      "p90": 0.187109,
+      "n_obs": 11,
+      "reliability": "low",
+      "llm_hint": "Historical vol norm for DTE=4 (trading days). Use for tenor-matched IV comparison."
+    },
+    "DTE_5": {
+      "mean_vol": 0.121799,
+      "std_bucket": 0.095422,
+      "p10": 0.038606,
+      "p90": 0.253568,
+      "n_obs": 20,
+      "reliability": "medium",
+      "llm_hint": "Historical vol norm for DTE=5 (trading days). Use for tenor-matched IV comparison."
+    },
+    "DTE_6": {
+      "mean_vol": 0.132916,
+      "std_bucket": 0.082991,
+      "p10": 0.030447,
+      "p90": 0.243772,
+      "n_obs": 11,
+      "reliability": "low",
+      "llm_hint": "Historical vol norm for DTE=6 (trading days). Use for tenor-matched IV comparison."
+    },
+    "DTE_7": {
+      "mean_vol": 0.141117,
+      "std_bucket": 0.154115,
+      "p10": 0.047699,
+      "p90": 0.434864,
+      "n_obs": 11,
+      "reliability": "parametric_smoothed",
+      "llm_hint": "Historical vol norm for DTE=7 (trading days). Use for tenor-matched IV comparison.",
+      "monotonicity_fix": "Original mean_vol=0.154352 violated monotonicity (higher than DTE_6=0.132916). Replaced with parametric curve value=0.141117. Original reliability was low."
+    },
+    "DTE_8": {
+      "mean_vol": 0.148764,
+      "std_bucket": 0.074382,
+      "p10": 0.044629,
+      "p90": 0.223146,
+      "n_obs": 0,
+      "reliability": "interpolated",
+      "llm_hint": "Interpolated between DTE_7 and DTE_9 (both real sources). Use with caution.",
+      "interpolation_note": "Direct linear interpolation: (7->9), no chained interpolation, no historical observations"
+    },
+    "DTE_9": {
+      "mean_vol": 0.143176,
+      "std_bucket": 0.099963,
+      "p10": 0.024493,
+      "p90": 0.199307,
+      "n_obs": 10,
+      "reliability": "low",
+      "llm_hint": "Historical vol norm for DTE=9 (trading days). Use for tenor-matched IV comparison."
+    },
+    "DTE_10": {
+      "mean_vol": 0.118067,
+      "std_bucket": 0.113788,
+      "p10": 0.007952,
+      "p90": 0.208189,
+      "n_obs": 22,
+      "reliability": "medium",
+      "llm_hint": "Historical vol norm for DTE=10 (trading days). Use for tenor-matched IV comparison."
+    },
+    "methodology": "Daily aggregation. DTE in trading days (5/7 conversion from calendar). v3.1.1K: Adaptive shrinkage weight=min(1,n/30) for n<30 (was fixed 0.7/0.3). Interpolation only from real (n_obs>0) sources — no chained interpolation. Monotonicity enforced. Samuelson sqrt model for extrapolation. Parametric curve provided for DTE 1-90.",
+    "llm_hint": "Compare current IV(DTE) with mean_vol or samuelson_curve. If IV > p90, short vol has strong edge. Interpolated values marked explicitly. Use samuelson_curve for DTE > 10.",
+    "samuelson_curve": {
+      "model": "samuelson_sqrt",
+      "description": "Vol scales as σ_ref × √(T_ref / T). Classic Samuelson effect.",
+      "base_vol": 0.118067,
+      "ref_dte": 10,
+      "ref_dte_n_obs": 22,
+      "dte_range": [
+        1,
+        90
+      ],
+      "reference_points": {
+        "DTE_1": 0.373361,
+        "DTE_2": 0.264006,
+        "DTE_3": 0.21556,
+        "DTE_5": 0.166972,
+        "DTE_7": 0.141117,
+        "DTE_10": 0.118067,
+        "DTE_15": 0.096401,
+        "DTE_20": 0.083486,
+        "DTE_30": 0.068166,
+        "DTE_45": 0.055657,
+        "DTE_60": 0.048201,
+        "DTE_90": 0.039356
+      },
+      "llm_hint": "Continuous Samuelson reference. Base vol=0.1181 at DTE=10. Use reference_points[DTE_N] for IV comparison at any tenor. If IV > reference + 1.5×std_bucket, short vol has edge."
+    }
+  },
+  "rv_forecast_session_aligned": {
+    "to_nearest_thu_1845": {
+      "EWMA_forecast": {
+        "target_datetime": "2026-06-04T18:45:00+03:00",
+        "fractional_trading_days": 6.14,
+        "forecast_RV": 0.134506,
+        "method": "fractional_EWMA_interpolated",
+        "llm_hint": "Compare with ATM_IV of matching DTE. If IV - Forecast_RV < 1.5pp, premium insufficient for short-vega.",
+        "available": true
+      },
+      "HAR_forecast": {
+        "forecast_RV": 0.21256,
+        "forecast_RV_uncorrected": 0.114439,
+        "jensen_bias_correction_pp": 9.81,
+        "jensen_bias_flagged": true,
+        "k_multiplier_applied": true,
+        "k_multiplier_value": 0.6482,
+        "method": "OLS_Log_HAR",
+        "method_note": "Full HAR-RV OLS regression (Corsi 2009). Coefficients estimated from data, not hardcoded. Jensen bias correction applied for log-HAR.",
+        "horizon": 1,
+        "beta_source": "OLS_estimated",
+        "coefficients": {
+          "intercept": -4.69475,
+          "RV_1d": -0.082843,
+          "RV_5d": 0.93058,
+          "RV_20d": -0.293568
+        },
+        "r_squared": 0.1357,
+        "n_obs": 296,
+        "betas_plausible": false,
+        "components": {
+          "RV_1d": 0.115719,
+          "RV_5d": 0.139823,
+          "RV_20d": 0.129883
+        },
+        "prediction_intervals": {
+          "68%": {
+            "lower": 0.065525,
+            "upper": 0.199866,
+            "half_width": 0.067171
+          },
+          "90%": {
+            "lower": 0.032579,
+            "upper": 0.401987,
+            "half_width": 0.184704
+          }
+        },
+        "conformal_intervals": {
+          "68%": {
+            "lower": 0.067883,
+            "upper": 0.192924,
+            "half_width": 0.06252,
+            "k_multiplier": 0.6482,
+            "k_multiplier_applied": true
+          },
+          "90%": {
+            "lower": 0.030477,
+            "upper": 0.429715,
+            "half_width": 0.199619,
+            "k_multiplier": 0.883,
+            "k_multiplier_applied": true
+          }
+        },
+        "log_transform": true,
+        "available": true
+      },
+      "HAR_vs_EWMA_spread_pp": 7.8054,
+      "forecast_consensus": "degraded_HAR_OLS_significantly_higher",
+      "recommended_forecast": 0.134506,
+      "forecast_selection_reason": "EWMA_selected_HAR_unreliable(betas_plausible=False; R²<0.15; Jensen_correction=9.8pp>3.0pp)",
+      "target_datetime": "2026-06-04T18:45:00+03:00",
+      "fractional_trading_days": 6.14,
+      "forecast_RV": 0.134506,
+      "available": true
+    },
+    "to_next_thu_1845": {
+      "EWMA_forecast": {
+        "target_datetime": "2026-06-11T18:45:00+03:00",
+        "fractional_trading_days": 11.14,
+        "forecast_RV": 0.134771,
+        "method": "fractional_EWMA_interpolated",
+        "llm_hint": "Compare with ATM_IV of matching DTE. If IV - Forecast_RV < 1.5pp, premium insufficient for short-vega.",
+        "available": true
+      },
+      "HAR_forecast": {
+        "forecast_RV": 0.123096,
+        "forecast_RV_uncorrected": 0.112058,
+        "jensen_bias_correction_pp": 1.1,
+        "jensen_bias_flagged": false,
+        "k_multiplier_applied": true,
+        "k_multiplier_value": 0.6482,
+        "method": "OLS_Log_HAR",
+        "method_note": "Full HAR-RV OLS regression (Corsi 2009). Coefficients estimated from data, not hardcoded. Jensen bias correction applied for log-HAR.",
+        "horizon": 5,
+        "beta_source": "OLS_estimated",
+        "coefficients": {
+          "intercept": -1.979344,
+          "RV_1d": 0.132339,
+          "RV_5d": 0.818993,
+          "RV_20d": -0.117158
+        },
+        "r_squared": 0.6246,
+        "n_obs": 296,
+        "betas_plausible": false,
+        "components": {
+          "RV_1d": 0.115719,
+          "RV_5d": 0.139823,
+          "RV_20d": 0.129883
+        },
+        "prediction_intervals": {
+          "68%": {
+            "lower": 0.078001,
+            "upper": 0.160983,
+            "half_width": 0.041491
+          },
+          "90%": {
+            "lower": 0.049537,
+            "upper": 0.253484,
+            "half_width": 0.101973
+          }
+        },
+        "conformal_intervals": {
+          "68%": {
+            "lower": 0.091215,
+            "upper": 0.137662,
+            "half_width": 0.023223,
+            "k_multiplier": 0.6482,
+            "k_multiplier_applied": true
+          },
+          "90%": {
+            "lower": 0.063324,
+            "upper": 0.198297,
+            "half_width": 0.067486,
+            "k_multiplier": 0.883,
+            "k_multiplier_applied": true
+          }
+        },
+        "log_transform": true,
+        "available": true
+      },
+      "HAR_vs_EWMA_spread_pp": -1.1675,
+      "forecast_consensus": "degraded_mild_disagreement",
+      "recommended_forecast": 0.134771,
+      "forecast_selection_reason": "EWMA_selected_HAR_unreliable(betas_plausible=False)",
+      "target_datetime": "2026-06-11T18:45:00+03:00",
+      "fractional_trading_days": 11.14,
+      "forecast_RV": 0.134771,
+      "available": true
+    },
+    "llm_hint": "HAR-OLS forecast (Corsi 2009, full regression). CAUTION: nearest_thu: HAR_unreliable(betas_plausible=False; R²<0.15; Jensen_correction=9.8pp>3.0pp); next_thu: HAR_unreliable(betas_plausible=False). EWMA is used as recommended_forecast. HAR_forecast is still shown for reference but should NOT be used for premium decisions without additional validation. Prediction intervals may be unreliable.",
+    "ewma_yz20d_identity": {
+      "nearest": {
+        "structural_identity": true,
+        "relative_difference": 0.000167,
+        "ewma_forecast_RV": 0.134506,
+        "yz_20d_value": 0.13448352011846038
+      },
+      "next": {
+        "structural_identity": true,
+        "relative_difference": 0.002138,
+        "ewma_forecast_RV": 0.134771,
+        "yz_20d_value": 0.13448352011846038
+      }
+    }
+  },
+  "volume_ratio_historical": {
+    "current_ratio_pct": 12.6,
+    "current_volume_status": "ok",
+    "current_volume_warning": null,
+    "current_avg_volume_F1": 1681672.2,
+    "current_avg_volume_F2": 212034.6,
+    "historical_avg_pct": 18.2,
+    "historical_std_pct": 9.2,
+    "z_vs_history": -0.61,
+    "interpretation": "F2 объём = 12.6% от F1 (в пределах нормы, ист.ср=18.2%, z=-0.61)",
+    "note": "DTE≈14/79, окно=5д, допуск±5д",
+    "llm_hint": "Use z_vs_history for liquidity context. z<-1.5 implies execution risk for calendars/BWB."
+  },
+  "regime_classification": {
+    "level": "normal",
+    "dynamics": "stable",
+    "composite": "normal_stable",
+    "note": "",
+    "regime_changed": false,
+    "previous_level": "normal",
+    "previous_dynamics": "stable"
+  },
+  "semivar_asymmetry": {
+    "F1_5d": {
+      "value": null,
+      "available": false,
+      "reason": "semivar_down_unavailable"
+    },
+    "F1_20d": {
+      "label": "strong_downside_bias",
+      "down_up_ratio": 1.7618,
+      "semivar_n_down": 10,
+      "semivar_n_up": 10,
+      "reliability": "adequate",
+      "available": true
+    },
+    "F2_5d": {
+      "label": "possible_strong_downside_bias",
+      "down_up_ratio": 2.4796,
+      "semivar_n_down": 2,
+      "semivar_n_up": 3,
+      "reliability": "low_sample",
+      "available": true
+    },
+    "F2_20d": {
+      "label": "strong_downside_bias",
+      "down_up_ratio": 1.7411,
+      "semivar_n_down": 11,
+      "semivar_n_up": 9,
+      "reliability": "adequate",
+      "available": true
+    },
+    "note": "Ratio >=1.3=asymmetry. semivar_up=0->extreme_downside. Affects put-skew."
+  },
+  "rate_of_change": {
+    "F1_YZ_5d_roc_5d_pct": -2.7,
+    "F1_YZ_5d_roc_10d_pct": 31.8,
+    "F1_YZ_5d_roc_20d_pct": -1.7,
+    "F1_YZ_20d_roc_5d_pct": -0.3,
+    "F1_YZ_20d_roc_10d_pct": 1.7,
+    "F1_YZ_20d_roc_20d_pct": 3.4,
+    "momentum_5d_vs_20d": "mixed_cooling_with_recent_spike"
+  },
+  "state_labels": {
+    "front_vs_next_vol": "similar",
+    "front_specific_stress": "normal",
+    "downside_asymmetry": "present",
+    "f2_reliability": "high",
+    "vol_regime": "normal_stable",
+    "samuelson_status": "normal_for_dte",
+    "samuelson_z_score": 0.36,
+    "samuelson_deviation_pp": 3.5,
+    "vol_trend": "mixed_cooling_with_recent_spike",
+    "calendar_rv_direction": "backwardation",
+    "calendar_rv_direction_nearest": "backwardation",
+    "calendar_rv_direction_next": "flat",
+    "calendar_rv_fmb_nearest": 0.0002,
+    "calendar_rv_fmb_next": null,
+    "basis_vol_label": "low",
+    "overall_market_state": "tense",
+    "strategy_hint": "cautious",
+    "confidence_level": "low",
+    "label_conflicts": [],
+    "regime_changed": false,
+    "regime_persistence_days": 3
+  },
+  "distribution_classification": {
+    "F1_skew_5d": "left",
+    "F1_skew_20d": "left",
+    "F1_kurtosis_5d": "leptokurtic",
+    "F1_kurtosis_20d": "normal"
+  },
+  "gap_analysis": {
+    "F0_expired": {
+      "5d": {
+        "value": null,
+        "available": false,
+        "reason": "F0_expired_stale_window"
+      },
+      "20d": {
+        "value": null,
+        "available": false,
+        "reason": "F0_expired_stale_window"
+      },
+      "60d": {
+        "value": null,
+        "available": false,
+        "reason": "F0_expired_stale_window"
+      }
+    },
+    "F1_current": {
+      "5d": {
+        "frequency_pct": 9.4,
+        "amplitude_avg": 0.012239,
+        "amplitude_max": 0.035894,
+        "gap_quantiles": {
+          "p10": 0.005328,
+          "p25": 0.006632,
+          "p50": 0.009401,
+          "p75": 0.019058,
+          "p90": 0.022866,
+          "p95": 0.026943
+        },
+        "n_gaps": 37,
+        "gap_sigma_distribution": {
+          "0.0-0.25σ": {
+            "count": 235,
+            "frequency_pct": 59.8,
+            "amplitude_avg": 0.000682,
+            "amplitude_max": 0.005032,
+            "amplitude_p90": 0.00161
+          },
+          "0.25-0.5σ": {
+            "count": 54,
+            "frequency_pct": 13.7,
+            "amplitude_avg": 0.003266,
+            "amplitude_max": 0.009931,
+            "amplitude_p90": 0.005848
+          },
+          "0.5-0.75σ": {
+            "count": 38,
+            "frequency_pct": 9.7,
+            "amplitude_avg": 0.005462,
+            "amplitude_max": 0.017525,
+            "amplitude_p90": 0.008995
+          },
+          "0.75-1.0σ": {
+            "count": 29,
+            "frequency_pct": 7.4,
+            "amplitude_avg": 0.008616,
+            "amplitude_max": 0.025287,
+            "amplitude_p90": 0.012585
+          },
+          "≥1.0σ": {
+            "count": 37,
+            "frequency_pct": 9.4,
+            "amplitude_avg": 0.012239,
+            "amplitude_max": 0.035894,
+            "amplitude_p90": 0.022866
+          }
+        },
+        "rolling_std_mean": 0.009015,
+        "available": true,
+        "gap_clustering": {
+          "autocorr_lag1": 0.079,
+          "interpretation": "low_clustering",
+          "llm_hint": "Gaps are independent: no serial pattern "
+        },
+        "directional_bias": {
+          "up_gap_frequency_pct": 5.1,
+          "down_gap_frequency_pct": 4.3,
+          "up_gap_count": 20,
+          "down_gap_count": 17,
+          "up_gap_share_of_significant_pct": 54.1,
+          "down_gap_share_of_significant_pct": 45.9,
+          "bias_label": "symmetric",
+          "llm_hint": "Symmetric gaps: up=54.1%, down=45.9% of significant gaps. No directional preference "
+        }
+      },
+      "20d": {
+        "frequency_pct": 7.1,
+        "amplitude_avg": 0.015597,
+        "amplitude_max": 0.035894,
+        "gap_quantiles": {
+          "p10": 0.006471,
+          "p25": 0.009191,
+          "p50": 0.012507,
+          "p75": 0.020666,
+          "p90": 0.025876,
+          "p95": 0.027401
+        },
+        "n_gaps": 27,
+        "gap_sigma_distribution": {
+          "0.0-0.25σ": {
+            "count": 245,
+            "frequency_pct": 64.8,
+            "amplitude_avg": 0.000741,
+            "amplitude_max": 0.004412,
+            "amplitude_p90": 0.001696
+          },
+          "0.25-0.5σ": {
+            "count": 46,
+            "frequency_pct": 12.2,
+            "amplitude_avg": 0.00377,
+            "amplitude_max": 0.009931,
+            "amplitude_p90": 0.005803
+          },
+          "0.5-0.75σ": {
+            "count": 47,
+            "frequency_pct": 12.4,
+            "amplitude_avg": 0.006818,
+            "amplitude_max": 0.017525,
+            "amplitude_p90": 0.011302
+          },
+          "0.75-1.0σ": {
+            "count": 13,
+            "frequency_pct": 3.4,
+            "amplitude_avg": 0.008715,
+            "amplitude_max": 0.014115,
+            "amplitude_p90": 0.011768
+          },
+          "≥1.0σ": {
+            "count": 27,
+            "frequency_pct": 7.1,
+            "amplitude_avg": 0.015597,
+            "amplitude_max": 0.035894,
+            "amplitude_p90": 0.025876
+          }
+        },
+        "rolling_std_mean": 0.009687,
+        "available": true,
+        "gap_clustering": {
+          "autocorr_lag1": 0.122,
+          "interpretation": "low_clustering",
+          "llm_hint": "Gaps are independent: no serial pattern "
+        },
+        "directional_bias": {
+          "up_gap_frequency_pct": 3.7,
+          "down_gap_frequency_pct": 3.4,
+          "up_gap_count": 14,
+          "down_gap_count": 13,
+          "up_gap_share_of_significant_pct": 51.9,
+          "down_gap_share_of_significant_pct": 48.1,
+          "bias_label": "symmetric",
+          "llm_hint": "Symmetric gaps: up=51.9%, down=48.1% of significant gaps. No directional preference "
+        }
+      },
+      "60d": {
+        "frequency_pct": 3.8,
+        "amplitude_avg": 0.01694,
+        "amplitude_max": 0.027676,
+        "gap_quantiles": {
+          "p10": 0.009024,
+          "p25": 0.011959,
+          "p50": 0.019058,
+          "p75": 0.021625,
+          "p90": 0.02287,
+          "p95": 0.024794
+        },
+        "n_gaps": 13,
+        "gap_sigma_distribution": {
+          "0.0-0.25σ": {
+            "count": 238,
+            "frequency_pct": 70.4,
+            "amplitude_avg": 0.00072,
+            "amplitude_max": 0.00317,
+            "amplitude_p90": 0.001743
+          },
+          "0.25-0.5σ": {
+            "count": 43,
+            "frequency_pct": 12.7,
+            "amplitude_avg": 0.003731,
+            "amplitude_max": 0.006773,
+            "amplitude_p90": 0.005677
+          },
+          "0.5-0.75σ": {
+            "count": 30,
+            "frequency_pct": 8.9,
+            "amplitude_avg": 0.006387,
+            "amplitude_max": 0.011538,
+            "amplitude_p90": 0.008469
+          },
+          "0.75-1.0σ": {
+            "count": 14,
+            "frequency_pct": 4.1,
+            "amplitude_avg": 0.008335,
+            "amplitude_max": 0.012895,
+            "amplitude_p90": 0.011687
+          },
+          "≥1.0σ": {
+            "count": 13,
+            "frequency_pct": 3.8,
+            "amplitude_avg": 0.01694,
+            "amplitude_max": 0.027676,
+            "amplitude_p90": 0.02287
+          }
+        },
+        "rolling_std_mean": 0.009553,
+        "available": true,
+        "gap_clustering": {
+          "autocorr_lag1": 0.04,
+          "interpretation": "low_clustering",
+          "llm_hint": "Gaps are independent: no serial pattern "
+        },
+        "directional_bias": {
+          "up_gap_frequency_pct": 1.2,
+          "down_gap_frequency_pct": 2.7,
+          "up_gap_count": 4,
+          "down_gap_count": 9,
+          "up_gap_share_of_significant_pct": 30.8,
+          "down_gap_share_of_significant_pct": 69.2,
+          "bias_label": "strong_downside_bias",
+          "llm_hint": "Strong downside gap bias: down=69.2% of significant gaps. Prefer call-side strategies "
+        }
+      }
+    },
+    "F2_next": {
+      "5d": {
+        "frequency_pct": 14.5,
+        "amplitude_avg": 0.011197,
+        "amplitude_max": 0.038407,
+        "gap_quantiles": {
+          "p10": 0.004915,
+          "p25": 0.006558,
+          "p50": 0.009898,
+          "p75": 0.013387,
+          "p90": 0.020241,
+          "p95": 0.022931
+        },
+        "n_gaps": 56,
+        "gap_sigma_distribution": {
+          "0.0-0.25σ": {
+            "count": 177,
+            "frequency_pct": 46.0,
+            "amplitude_avg": 0.0008,
+            "amplitude_max": 0.00498,
+            "amplitude_p90": 0.001845
+          },
+          "0.25-0.5σ": {
+            "count": 71,
+            "frequency_pct": 18.4,
+            "amplitude_avg": 0.003901,
+            "amplitude_max": 0.013783,
+            "amplitude_p90": 0.007171
+          },
+          "0.5-0.75σ": {
+            "count": 53,
+            "frequency_pct": 13.8,
+            "amplitude_avg": 0.005493,
+            "amplitude_max": 0.019237,
+            "amplitude_p90": 0.009318
+          },
+          "0.75-1.0σ": {
+            "count": 28,
+            "frequency_pct": 7.3,
+            "amplitude_avg": 0.00675,
+            "amplitude_max": 0.015257,
+            "amplitude_p90": 0.010408
+          },
+          "≥1.0σ": {
+            "count": 56,
+            "frequency_pct": 14.5,
+            "amplitude_avg": 0.011197,
+            "amplitude_max": 0.038407,
+            "amplitude_p90": 0.020241
+          }
+        },
+        "rolling_std_mean": 0.009128,
+        "available": true,
+        "gap_clustering": {
+          "autocorr_lag1": 0.185,
+          "interpretation": "moderate_clustering",
+          "llm_hint": "Moderate gap clustering: weak serial correlation "
+        },
+        "directional_bias": {
+          "up_gap_frequency_pct": 6.0,
+          "down_gap_frequency_pct": 8.6,
+          "up_gap_count": 23,
+          "down_gap_count": 33,
+          "up_gap_share_of_significant_pct": 41.1,
+          "down_gap_share_of_significant_pct": 58.9,
+          "bias_label": "symmetric",
+          "llm_hint": "Symmetric gaps: up=41.1%, down=58.9% of significant gaps. No directional preference "
+        }
+      },
+      "20d": {
+        "frequency_pct": 9.5,
+        "amplitude_avg": 0.014241,
+        "amplitude_max": 0.038407,
+        "gap_quantiles": {
+          "p10": 0.008504,
+          "p25": 0.010424,
+          "p50": 0.011787,
+          "p75": 0.017267,
+          "p90": 0.022172,
+          "p95": 0.023964
+        },
+        "n_gaps": 35,
+        "gap_sigma_distribution": {
+          "0.0-0.25σ": {
+            "count": 186,
+            "frequency_pct": 50.3,
+            "amplitude_avg": 0.000857,
+            "amplitude_max": 0.004962,
+            "amplitude_p90": 0.001846
+          },
+          "0.25-0.5σ": {
+            "count": 68,
+            "frequency_pct": 18.4,
+            "amplitude_avg": 0.003783,
+            "amplitude_max": 0.00942,
+            "amplitude_p90": 0.006291
+          },
+          "0.5-0.75σ": {
+            "count": 55,
+            "frequency_pct": 14.9,
+            "amplitude_avg": 0.006446,
+            "amplitude_max": 0.016252,
+            "amplitude_p90": 0.009706
+          },
+          "0.75-1.0σ": {
+            "count": 26,
+            "frequency_pct": 7.0,
+            "amplitude_avg": 0.008012,
+            "amplitude_max": 0.019237,
+            "amplitude_p90": 0.010851
+          },
+          "≥1.0σ": {
+            "count": 35,
+            "frequency_pct": 9.5,
+            "amplitude_avg": 0.014241,
+            "amplitude_max": 0.038407,
+            "amplitude_p90": 0.022172
+          }
+        },
+        "rolling_std_mean": 0.009814,
+        "available": true,
+        "gap_clustering": {
+          "autocorr_lag1": 0.306,
+          "interpretation": "high_clustering",
+          "llm_hint": "Gaps cluster in series: after gap, expect another gap "
+        },
+        "directional_bias": {
+          "up_gap_frequency_pct": 5.1,
+          "down_gap_frequency_pct": 4.3,
+          "up_gap_count": 19,
+          "down_gap_count": 16,
+          "up_gap_share_of_significant_pct": 54.3,
+          "down_gap_share_of_significant_pct": 45.7,
+          "bias_label": "symmetric",
+          "llm_hint": "Symmetric gaps: up=54.3%, down=45.7% of significant gaps. No directional preference "
+        }
+      },
+      "60d": {
+        "frequency_pct": 6.1,
+        "amplitude_avg": 0.014102,
+        "amplitude_max": 0.025464,
+        "gap_quantiles": {
+          "p10": 0.009365,
+          "p25": 0.010507,
+          "p50": 0.01242,
+          "p75": 0.018751,
+          "p90": 0.020491,
+          "p95": 0.02144
+        },
+        "n_gaps": 20,
+        "gap_sigma_distribution": {
+          "0.0-0.25σ": {
+            "count": 181,
+            "frequency_pct": 54.8,
+            "amplitude_avg": 0.000877,
+            "amplitude_max": 0.004027,
+            "amplitude_p90": 0.001933
+          },
+          "0.25-0.5σ": {
+            "count": 62,
+            "frequency_pct": 18.8,
+            "amplitude_avg": 0.003874,
+            "amplitude_max": 0.008024,
+            "amplitude_p90": 0.006275
+          },
+          "0.5-0.75σ": {
+            "count": 52,
+            "frequency_pct": 15.8,
+            "amplitude_avg": 0.007067,
+            "amplitude_max": 0.011871,
+            "amplitude_p90": 0.010382
+          },
+          "0.75-1.0σ": {
+            "count": 15,
+            "frequency_pct": 4.5,
+            "amplitude_avg": 0.007508,
+            "amplitude_max": 0.010411,
+            "amplitude_p90": 0.009423
+          },
+          "≥1.0σ": {
+            "count": 20,
+            "frequency_pct": 6.1,
+            "amplitude_avg": 0.014102,
+            "amplitude_max": 0.025464,
+            "amplitude_p90": 0.020491
+          }
+        },
+        "rolling_std_mean": 0.009724,
+        "available": true,
+        "gap_clustering": {
+          "autocorr_lag1": 0.201,
+          "interpretation": "moderate_clustering",
+          "llm_hint": "Moderate gap clustering: weak serial correlation "
+        },
+        "directional_bias": {
+          "up_gap_frequency_pct": 3.0,
+          "down_gap_frequency_pct": 3.0,
+          "up_gap_count": 10,
+          "down_gap_count": 10,
+          "up_gap_share_of_significant_pct": 50.0,
+          "down_gap_share_of_significant_pct": 50.0,
+          "bias_label": "symmetric",
+          "llm_hint": "Symmetric gaps: up=50.0%, down=50.0% of significant gaps. No directional preference "
+        }
+      }
+    }
+  },
+  "percentile_ranks": {
+    "F1_YZ_5d_pct_250d": 62.4,
+    "F1_YZ_20d_pct_250d": 47.599999999999994
+  },
+  "cross_contract_metrics": {
+    "spread_f1_f2_YZ_20d": 0.0002,
+    "ratio_f1_f2_YZ_20d": 1.0012,
+    "spread_f1_f2_YZ_5d": -0.0051,
+    "basis_vol_5d": 0.016567,
+    "basis_vol_20d": 0.013886,
+    "term_structure_direction": "backwardation",
+    "front_specific_stress": {
+      "value": -0.3846,
+      "label": "normal"
+    },
+    "llm_hint": "Cross-contract volatility metrics for term structure and calendar strategy analysis. Spread = F1 - F2, positive = backwardation."
+  },
+  "har_analysis": {
+    "rv_source": "rogers_satchell_daily_var",
+    "n_obs": 316,
+    "latest_components": {
+      "RV_1d": 0.11571911576433108,
+      "RV_5d": 0.13982274768421749,
+      "RV_20d": 0.1298833231056381
+    },
+    "ols_raw": {
+      "coefficients": {
+        "intercept": 7.079517633246121e-05,
+        "RV_1d": 0.04711963237127717,
+        "RV_5d": 0.15664434641524433,
+        "RV_20d": 0.15739820797790072
+      },
+      "r_squared": 0.0209,
+      "n_obs": 296,
+      "statistical_power": "adequate",
+      "betas_plausible": false,
+      "n_rs_nan": 0
+    },
+    "ols_log": {
+      "coefficients": {
+        "intercept": -4.694750464999796,
+        "RV_1d": -0.0828434529647345,
+        "RV_5d": 0.9305803264250015,
+        "RV_20d": -0.2935683191389838
+      },
+      "r_squared": 0.1357,
+      "n_obs": 296,
+      "statistical_power": "adequate",
+      "betas_plausible": false,
+      "n_rs_nan": 0
+    },
+    "point_forecast_raw": 0.15552837730273505,
+    "point_forecast_log": 0.2125596762291942,
+    "point_forecast_log_uncorrected": 0.11443865978079688,
+    "jensen_bias_correction_pp": 9.81,
+    "log_transform_preferred": true,
+    "backtest_summary": {
+      "raw": {
+        "spearman_rho": 0.0835,
+        "coverage_68": 0.9449,
+        "coverage_90": 0.9788,
+        "pinball_median": 4.9e-05,
+        "n_forecasts": 236
+      },
+      "log": {
+        "spearman_rho": 0.3531,
+        "coverage_68": 0.9068,
+        "coverage_90": 0.9746,
+        "pinball_median": 3.2e-05,
+        "n_forecasts": 236
+      }
+    },
+    "k_multiplier": {
+      "raw_68": 0.5185,
+      "raw_90": 0.8392,
+      "log_68": 0.5924,
+      "log_90": 0.8392
+    },
+    "prediction_intervals": {
+      "raw_68": {
+        "lower": 0.0,
+        "upper": 0.235804,
+        "half_width": 0.117902,
+        "k_multiplier": 0.5185
+      },
+      "raw_90": {
+        "lower": 0.0,
+        "upper": 0.32907,
+        "half_width": 0.164535,
+        "k_multiplier": 0.8392
+      },
+      "log_68": {
+        "lower": 0.068748,
+        "upper": 0.190495,
+        "half_width": 0.060873,
+        "k_multiplier": 0.5924
+      },
+      "log_90": {
+        "lower": 0.034675,
+        "upper": 0.377683,
+        "half_width": 0.171504,
+        "k_multiplier": 0.8392
+      }
+    },
+    "conformal_intervals": {
+      "raw_68": {
+        "lower": 0.096727,
+        "upper": 0.19754,
+        "half_width": 0.050406,
+        "n_residuals": 296,
+        "k_multiplier": 0.5185,
+        "k_multiplier_applied": true
+      },
+      "raw_90": {
+        "lower": 0.0,
+        "upper": 0.299007,
+        "half_width": 0.149503,
+        "n_residuals": 296,
+        "k_multiplier": 0.8392,
+        "k_multiplier_applied": true
+      },
+      "log_68": {
+        "lower": 0.071006,
+        "upper": 0.184439,
+        "half_width": 0.056716,
+        "n_residuals": 296,
+        "k_multiplier": 0.5924,
+        "k_multiplier_applied": true
+      },
+      "log_90": {
+        "lower": 0.032545,
+        "upper": 0.402399,
+        "half_width": 0.184927,
+        "n_residuals": 296,
+        "k_multiplier": 0.8392,
+        "k_multiplier_applied": true
+      }
+    },
+    "quantile_regression": {
+      "coefficients": {
+        "0.05": {
+          "intercept": -4.740876,
+          "RV_1d": -0.293669,
+          "RV_5d": 1.736546,
+          "RV_20d": -0.624099
+        },
+        "0.25": {
+          "intercept": -4.815887,
+          "RV_1d": -0.024205,
+          "RV_5d": 0.743618,
+          "RV_20d": -0.126997
+        },
+        "0.5": {
+          "intercept": -4.804068,
+          "RV_1d": -0.03567,
+          "RV_5d": 0.666123,
+          "RV_20d": -0.106814
+        },
+        "0.75": {
+          "intercept": -4.261273,
+          "RV_1d": -0.084223,
+          "RV_5d": 0.494066,
+          "RV_20d": 0.115231
+        },
+        "0.95": {
+          "intercept": -0.725824,
+          "RV_1d": -0.159595,
+          "RV_5d": 0.727503,
+          "RV_20d": 0.22423
+        }
+      },
+      "quantile_forecasts": {
+        "0.05": 0.034092651714791165,
+        "0.25": 0.08780371143252115,
+        "0.5": 0.12238254531638089,
+        "0.75": 0.15831274128162623,
+        "0.95": 0.2636836147914271
+      },
+      "log_transform": true
+    },
+    "qr_ols_divergence": {
+      "relative_divergence_pct": 42.42,
+      "flagged": true,
+      "reason": "right_skew_heavy_tail",
+      "qr_median_forecast": 0.122383,
+      "ols_forecast": 0.21256
+    },
+    "llm_hint": "Full HAR-RV OLS model (Corsi 2009). CAUTION: model_unreliable — R²=0.136 (<0.15); betas_implausible; Jensen_correction=9.8pp. Point forecasts and prediction intervals may be unreliable. Do NOT use for premium decisions without additional validation. Consider using EWMA_forecast from rv_forecast_session_aligned instead."
+  }
+}

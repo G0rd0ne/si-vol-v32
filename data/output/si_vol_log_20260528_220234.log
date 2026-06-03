@@ -1,0 +1,430 @@
+2026-05-28 22:02:34 | INFO     | __main__ | === Si Dual-Contract Vol State 3.2.0 ===
+2026-05-28 22:02:34 | INFO     | __main__ | === Engine dual_vol_engine_1.1.0 | Query date: 2026-05-29 ===
+======================================================================
+  Si Vol Pipeline v3.2.0 — Execution Log
+  Started: 2026-05-28 22:02:34
+  Query date: 2026-05-29
+  Config: tdy=252, timezone=Europe/Moscow
+======================================================================
+
+─── STEP 1/33: Contract Identification ────────────────────────────────────────────────────────────
+  [22:02:34.526] → Starting Contract Identification
+2026-05-28 22:02:34 | INFO     | __main__ | -- Contract identification --
+2026-05-28 22:02:34 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): iss.moex.com:443
+2026-05-28 22:02:35 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiH1.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:35 | DEBUG    | si_vol.moex.contracts | SiH1 LSTTRADE = 2021-03-18
+2026-05-28 22:02:35 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiM1.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:35 | DEBUG    | si_vol.moex.contracts | SiM1 LSTTRADE = 2021-06-17
+2026-05-28 22:02:35 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiU1.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:35 | DEBUG    | si_vol.moex.contracts | SiU1 LSTTRADE = 2021-09-16
+2026-05-28 22:02:35 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiZ1.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:35 | DEBUG    | si_vol.moex.contracts | SiZ1 LSTTRADE = 2021-12-16
+2026-05-28 22:02:36 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiH2.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:36 | DEBUG    | si_vol.moex.contracts | SiH2 LSTTRADE = 2022-03-17
+2026-05-28 22:02:36 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiM2.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:36 | DEBUG    | si_vol.moex.contracts | SiM2 LSTTRADE = 2022-06-16
+2026-05-28 22:02:36 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiU2.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:36 | DEBUG    | si_vol.moex.contracts | SiU2 LSTTRADE = 2022-09-15
+2026-05-28 22:02:36 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiZ2.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:36 | DEBUG    | si_vol.moex.contracts | SiZ2 LSTTRADE = 2022-12-15
+2026-05-28 22:02:36 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiH3.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:36 | DEBUG    | si_vol.moex.contracts | SiH3 LSTTRADE = 2023-03-16
+2026-05-28 22:02:37 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiM3.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:37 | DEBUG    | si_vol.moex.contracts | SiM3 LSTTRADE = 2023-06-15
+2026-05-28 22:02:37 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiU3.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:37 | DEBUG    | si_vol.moex.contracts | SiU3 LSTTRADE = 2023-09-21
+2026-05-28 22:02:37 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiZ3.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:37 | DEBUG    | si_vol.moex.contracts | SiZ3 LSTTRADE = 2023-12-21
+2026-05-28 22:02:37 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiH4.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:37 | DEBUG    | si_vol.moex.contracts | SiH4 LSTTRADE = 2024-03-21
+2026-05-28 22:02:37 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiM4.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:37 | DEBUG    | si_vol.moex.contracts | SiM4 LSTTRADE = 2024-06-20
+2026-05-28 22:02:38 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiU4.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:38 | DEBUG    | si_vol.moex.contracts | SiU4 LSTTRADE = 2024-09-19
+2026-05-28 22:02:38 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiZ4.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:38 | DEBUG    | si_vol.moex.contracts | SiZ4 LSTTRADE = 2024-12-19
+2026-05-28 22:02:38 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiH5.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:38 | DEBUG    | si_vol.moex.contracts | SiH5 LSTTRADE = 2025-03-20
+2026-05-28 22:02:38 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiM5.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:38 | DEBUG    | si_vol.moex.contracts | SiM5 LSTTRADE = 2025-06-19
+2026-05-28 22:02:38 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiU5.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:38 | DEBUG    | si_vol.moex.contracts | SiU5 LSTTRADE = 2025-09-18
+2026-05-28 22:02:39 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiZ5.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:39 | DEBUG    | si_vol.moex.contracts | SiZ5 LSTTRADE = 2025-12-18
+2026-05-28 22:02:39 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiH6.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:39 | DEBUG    | si_vol.moex.contracts | SiH6 LSTTRADE = 2026-03-19
+2026-05-28 22:02:39 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiM6.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:39 | DEBUG    | si_vol.moex.contracts | SiM6 LSTTRADE = 2026-06-18
+2026-05-28 22:02:39 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiU6.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:39 | DEBUG    | si_vol.moex.contracts | SiU6 LSTTRADE = 2026-09-17
+2026-05-28 22:02:40 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiZ6.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:40 | DEBUG    | si_vol.moex.contracts | SiZ6 LSTTRADE = 2026-12-17
+2026-05-28 22:02:40 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiH7.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:40 | DEBUG    | si_vol.moex.contracts | SiH7 LSTTRADE = 2027-03-18
+2026-05-28 22:02:40 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiM7.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:40 | DEBUG    | si_vol.moex.contracts | SiM7 LSTTRADE = 2027-06-17
+2026-05-28 22:02:40 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiU7.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:40 | DEBUG    | si_vol.moex.contracts | SiU7 LSTTRADE = 2027-09-16
+2026-05-28 22:02:40 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiZ7.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:40 | DEBUG    | si_vol.moex.contracts | SiZ7 estimated = 2027-12-16
+2026-05-28 22:02:41 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiH8.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:41 | DEBUG    | si_vol.moex.contracts | SiH8 estimated = 2028-03-16
+2026-05-28 22:02:41 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiM8.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:41 | DEBUG    | si_vol.moex.contracts | SiM8 estimated = 2028-06-15
+2026-05-28 22:02:41 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiU8.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:41 | DEBUG    | si_vol.moex.contracts | SiU8 estimated = 2028-09-21
+2026-05-28 22:02:41 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/securities/SiZ8.json?iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:41 | DEBUG    | si_vol.moex.contracts | SiZ8 estimated = 2028-12-21
+2026-05-28 22:02:41 | INFO     | __main__ |   F-10: SiU3 exp=2023-09-21 [EXPIRED]
+  [22:02:41.727]   F-10: SiU3 exp=2023-09-21 [EXPIRED]
+2026-05-28 22:02:41 | INFO     | __main__ |    F-9: SiZ3 exp=2023-12-21 [EXPIRED]
+  [22:02:41.727]   F-9: SiZ3 exp=2023-12-21 [EXPIRED]
+2026-05-28 22:02:41 | INFO     | __main__ |    F-8: SiH4 exp=2024-03-21 [EXPIRED]
+  [22:02:41.727]   F-8: SiH4 exp=2024-03-21 [EXPIRED]
+2026-05-28 22:02:41 | INFO     | __main__ |    F-7: SiM4 exp=2024-06-20 [EXPIRED]
+  [22:02:41.727]   F-7: SiM4 exp=2024-06-20 [EXPIRED]
+2026-05-28 22:02:41 | INFO     | __main__ |    F-6: SiU4 exp=2024-09-19 [EXPIRED]
+  [22:02:41.727]   F-6: SiU4 exp=2024-09-19 [EXPIRED]
+2026-05-28 22:02:41 | INFO     | __main__ |    F-5: SiZ4 exp=2024-12-19 [EXPIRED]
+  [22:02:41.727]   F-5: SiZ4 exp=2024-12-19 [EXPIRED]
+2026-05-28 22:02:41 | INFO     | __main__ |    F-4: SiH5 exp=2025-03-20 [EXPIRED]
+  [22:02:41.727]   F-4: SiH5 exp=2025-03-20 [EXPIRED]
+2026-05-28 22:02:41 | INFO     | __main__ |    F-3: SiM5 exp=2025-06-19 [EXPIRED]
+  [22:02:41.727]   F-3: SiM5 exp=2025-06-19 [EXPIRED]
+2026-05-28 22:02:41 | INFO     | __main__ |    F-2: SiU5 exp=2025-09-18 [EXPIRED]
+  [22:02:41.727]   F-2: SiU5 exp=2025-09-18 [EXPIRED]
+2026-05-28 22:02:41 | INFO     | __main__ |    F-1: SiZ5 exp=2025-12-18 [EXPIRED]
+  [22:02:41.727]   F-1: SiZ5 exp=2025-12-18 [EXPIRED]
+2026-05-28 22:02:41 | INFO     | __main__ |     F0: SiH6 exp=2026-03-19 [EXPIRED]
+  [22:02:41.727]   F0: SiH6 exp=2026-03-19 [EXPIRED]
+2026-05-28 22:02:41 | INFO     | __main__ |     F1: SiM6 exp=2026-06-18 [DTE=14td/20cd]
+  [22:02:41.727]   F1: SiM6 exp=2026-06-18 [DTE=14td/20cd]
+2026-05-28 22:02:41 | INFO     | __main__ |     F2: SiU6 exp=2026-09-17 [DTE=79td/111cd]
+  [22:02:41.727]   F2: SiU6 exp=2026-09-17 [DTE=79td/111cd]
+  [22:02:41.727] ← 13 contracts found (7.201s)
+
+─── STEP 2/33: DTE Calculation ────────────────────────────────────────────────────────────
+  [22:02:41.727] → Starting DTE Calculation
+  [22:02:41.727]   F1: DTE=14td/20cd
+  [22:02:41.727]   F2: DTE=79td/111cd
+  [22:02:41.727]   F0: expired 50td/71cd ago
+  [22:02:41.727] ← DTE calculated (0.000s)
+
+─── STEP 3/33: Download OHLCV ────────────────────────────────────────────────────────────
+  [22:02:41.727] → Starting Download OHLCV
+2026-05-28 22:02:41 | INFO     | __main__ | -- Downloading OHLCV --
+2026-05-28 22:02:41 | INFO     | si_vol.data.loader | Downloading F1: SiM6
+2026-05-28 22:02:41 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiM6/candles.json?from=2024-10-06&till=2026-05-29&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:42 | DEBUG    | si_vol.data.loader | Loaded 398 bars for SiM6
+2026-05-28 22:02:42 | INFO     | si_vol.data.loader |   398 bars
+2026-05-28 22:02:42 | INFO     | si_vol.data.loader | Downloading F2: SiU6
+2026-05-28 22:02:42 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiU6/candles.json?from=2024-10-06&till=2026-05-29&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:42 | DEBUG    | si_vol.data.loader | Loaded 390 bars for SiU6
+2026-05-28 22:02:42 | INFO     | si_vol.data.loader |   390 bars
+2026-05-28 22:02:42 | INFO     | si_vol.data.loader | Downloading F-10: SiU3 (active phase)
+2026-05-28 22:02:42 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiU3/candles.json?from=2022-09-21&till=2023-09-21&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:42 | DEBUG    | si_vol.data.loader | Loaded 255 bars for SiU3
+2026-05-28 22:02:42 | INFO     | si_vol.data.loader |   255 bars
+2026-05-28 22:02:42 | INFO     | si_vol.data.loader | Downloading F-9: SiZ3 (active phase)
+2026-05-28 22:02:43 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiZ3/candles.json?from=2022-12-21&till=2023-12-21&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:43 | DEBUG    | si_vol.data.loader | Loaded 256 bars for SiZ3
+2026-05-28 22:02:43 | INFO     | si_vol.data.loader |   256 bars
+2026-05-28 22:02:43 | INFO     | si_vol.data.loader | Downloading F-8: SiH4 (active phase)
+2026-05-28 22:02:43 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiH4/candles.json?from=2023-03-22&till=2024-03-21&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:43 | DEBUG    | si_vol.data.loader | Loaded 255 bars for SiH4
+2026-05-28 22:02:43 | INFO     | si_vol.data.loader |   255 bars
+2026-05-28 22:02:43 | INFO     | si_vol.data.loader | Downloading F-7: SiM4 (active phase)
+2026-05-28 22:02:43 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiM4/candles.json?from=2023-06-21&till=2024-06-20&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:44 | DEBUG    | si_vol.data.loader | Loaded 256 bars for SiM4
+2026-05-28 22:02:44 | INFO     | si_vol.data.loader |   256 bars
+2026-05-28 22:02:44 | INFO     | si_vol.data.loader | Downloading F-6: SiU4 (active phase)
+2026-05-28 22:02:44 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiU4/candles.json?from=2023-09-20&till=2024-09-19&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:44 | DEBUG    | si_vol.data.loader | Loaded 256 bars for SiU4
+2026-05-28 22:02:44 | INFO     | si_vol.data.loader |   256 bars
+2026-05-28 22:02:44 | INFO     | si_vol.data.loader | Downloading F-5: SiZ4 (active phase)
+2026-05-28 22:02:44 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiZ4/candles.json?from=2023-12-20&till=2024-12-19&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:45 | DEBUG    | si_vol.data.loader | Loaded 256 bars for SiZ4
+2026-05-28 22:02:45 | INFO     | si_vol.data.loader |   256 bars
+2026-05-28 22:02:45 | INFO     | si_vol.data.loader | Downloading F-4: SiH5 (active phase)
+2026-05-28 22:02:45 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiH5/candles.json?from=2024-03-20&till=2025-03-20&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:45 | DEBUG    | si_vol.data.loader | Loaded 257 bars for SiH5
+2026-05-28 22:02:45 | INFO     | si_vol.data.loader |   257 bars
+2026-05-28 22:02:45 | INFO     | si_vol.data.loader | Downloading F-3: SiM5 (active phase)
+2026-05-28 22:02:45 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiM5/candles.json?from=2024-06-19&till=2025-06-19&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:46 | DEBUG    | si_vol.data.loader | Loaded 256 bars for SiM5
+2026-05-28 22:02:46 | INFO     | si_vol.data.loader |   256 bars
+2026-05-28 22:02:46 | INFO     | si_vol.data.loader | Downloading F-2: SiU5 (active phase)
+2026-05-28 22:02:46 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiU5/candles.json?from=2024-09-18&till=2025-09-18&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:46 | DEBUG    | si_vol.data.loader | Loaded 256 bars for SiU5
+2026-05-28 22:02:46 | INFO     | si_vol.data.loader |   256 bars
+2026-05-28 22:02:46 | INFO     | si_vol.data.loader | Downloading F-1: SiZ5 (active phase)
+2026-05-28 22:02:47 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiZ5/candles.json?from=2024-12-18&till=2025-12-18&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:47 | DEBUG    | si_vol.data.loader | Loaded 256 bars for SiZ5
+2026-05-28 22:02:47 | INFO     | si_vol.data.loader |   256 bars
+2026-05-28 22:02:47 | INFO     | si_vol.data.loader | Downloading F0: SiH6 (active phase)
+2026-05-28 22:02:47 | DEBUG    | urllib3.connectionpool | https://iss.moex.com:443 "GET /iss/engines/futures/markets/forts/boards/RFUD/securities/SiH6/candles.json?from=2025-03-19&till=2026-03-19&interval=24&start=0&iss.meta=off HTTP/1.1" 200 None
+2026-05-28 22:02:47 | DEBUG    | si_vol.data.loader | Loaded 254 bars for SiH6
+2026-05-28 22:02:47 | INFO     | si_vol.data.loader |   254 bars
+  [22:02:47.716]   F1: 398 bars
+  [22:02:47.716]   F2: 390 bars
+  [22:02:47.716]   F0: 254 bars
+  [22:02:47.716] ← OHLCV downloaded: 3 contracts (5.989s)
+
+─── STEP 4/33: Volatility Metrics ────────────────────────────────────────────────────────────
+  [22:02:47.716] → Starting Volatility Metrics
+2026-05-28 22:02:47 | INFO     | __main__ | -- Computing volatility metrics --
+  [22:02:47.733]   F1.YZ_5d = 14.42%
+  [22:02:47.733]   F1.YZ_20d = 13.45%
+  [22:02:47.733]   F1.YZ_60d = 14.50%
+  [22:02:47.733]   F1.CC_5d = 16.97%
+  [22:02:47.733]   F1.CC_20d = 15.67%
+  [22:02:47.733]   F1.CC_60d = 15.15%
+  [22:02:47.733]   F2.YZ_5d = 14.94%
+  [22:02:47.733]   F2.YZ_20d = 13.43%
+  [22:02:47.733]   F2.YZ_60d = 14.19%
+  [22:02:47.733]   F2.CC_5d = 15.75%
+  [22:02:47.733]   F2.CC_20d = 14.97%
+  [22:02:47.733]   F2.CC_60d = 14.65%
+  [22:02:47.733] ← vol_data computed (0.017s)
+           contracts: ['F0', 'F1', 'F2']
+
+─── STEP 5/33: Semivar Asymmetry ────────────────────────────────────────────────────────────
+  [22:02:47.733] → Starting Semivar Asymmetry
+  [22:02:47.733]   label=None, ratio=None
+  [22:02:47.733] ← semivar_asymmetry computed (0.000s)
+
+─── STEP 6/33: Percentile Ranks ────────────────────────────────────────────────────────────
+  [22:02:47.733] → Starting Percentile Ranks
+  [22:02:47.733]   F1_YZ_5d_pct_250d = 62.4
+  [22:02:47.733]   F1_YZ_20d_pct_250d = 47.6
+  [22:02:47.733]   pct_rank_inversion: {'pct_rank_inversion': False, 'inversion_type': 'none', 'short_window': '5d', 'long_window': '20d', 'val_short': 0.144246, 'val_long': 0.134484, 'pct_short': 62.4, 'pct_long': 47.599999999999994}
+  [22:02:47.733] ← percentile_ranks computed (0.000s)
+
+─── STEP 7/33: Rate of Change ────────────────────────────────────────────────────────────
+  [22:02:47.733] → Starting Rate of Change
+  [22:02:47.733]   F1_YZ_5d_roc_5d_pct = -2.70
+  [22:02:47.733]   F1_YZ_5d_roc_10d_pct = 31.80
+  [22:02:47.733]   F1_YZ_5d_roc_20d_pct = -1.70
+  [22:02:47.733]   F1_YZ_20d_roc_5d_pct = -0.30
+  [22:02:47.733]   F1_YZ_20d_roc_10d_pct = 1.70
+  [22:02:47.733]   F1_YZ_20d_roc_20d_pct = 3.40
+  [22:02:47.733]   momentum_5d_vs_20d = mixed_cooling_with_recent_spike
+  [22:02:47.733] ← rate_of_change computed (0.000s)
+
+─── STEP 8/33: Load Previous State ────────────────────────────────────────────────────────────
+  [22:02:47.733] → Starting Load Previous State
+2026-05-28 22:02:47 | INFO     | __main__ | Loaded previous regime: level=normal, dynamics=stable
+  [22:02:47.734]   regime: level=normal, dynamics=stable
+  [22:02:47.734] ← previous state loaded (0.001s)
+
+─── STEP 9/33: Regime Classification ────────────────────────────────────────────────────────────
+  [22:02:47.734] → Starting Regime Classification
+  [22:02:47.734]   level=normal, dynamics=stable
+  [22:02:47.734] ← regime classified (0.000s)
+
+─── STEP 10/33: Rogers-Satchell Daily Variance ────────────────────────────────────────────────────────────
+  [22:02:47.734] → Starting Rogers-Satchell Daily Variance
+  [22:02:47.735]   RS daily var = Series, len=398
+  [22:02:47.735] ← RS computed (0.000s)
+
+─── STEP 11/33: Cross-Contract Spreads/Ratios ────────────────────────────────────────────────────────────
+  [22:02:47.735] → Starting Cross-Contract Spreads/Ratios
+  [22:02:47.735]   spread_5d=-0.0051, ratio_5d=0.9656
+  [22:02:47.735]   spread_20d=0.0002, ratio_20d=1.0012
+  [22:02:47.735]   spread_60d=0.0031, ratio_60d=1.022
+  [22:02:47.735]   spread_250d=-0.0034, ratio_250d=0.9776
+  [22:02:47.735] ← cross-contract metrics computed (0.000s)
+
+─── STEP 12/33: Basis Calculation ────────────────────────────────────────────────────────────
+  [22:02:47.735] → Starting Basis Calculation
+  [22:02:47.738]   aligned_bars=376, basis_vol_5=0.016567, basis_vol_20=0.013886
+  [22:02:47.738] ← basis computed (0.004s)
+
+─── STEP 13/33: Volume Analysis ────────────────────────────────────────────────────────────
+  [22:02:47.738] → Starting Volume Analysis
+  [22:02:47.740]   vol5_F1=1681672.2, vol5_F2=212034.6, ratio=7.9311
+  [22:02:47.740]   f2_reliability=high
+  [22:02:47.740] ← volume analysis computed (0.001s)
+
+─── STEP 14/33: Calendar RV FMB ────────────────────────────────────────────────────────────
+  [22:02:47.740] → Starting Calendar RV FMB
+  [22:02:47.740]   YZ_20d_F1=0.134484, YZ_20d_F2=0.134329, FMB=0.0002
+  [22:02:47.740] ← cal_rv_fmb computed (0.000s)
+
+─── STEP 15/33: Front-Specific Stress ────────────────────────────────────────────────────────────
+  [22:02:47.740] → Starting Front-Specific Stress
+  [22:02:47.740]   stress_val=-0.3846, label=normal
+  [22:02:47.740] ← stress computed (0.000s)
+
+─── STEP 16/33: Gap Analysis ────────────────────────────────────────────────────────────
+  [22:02:47.740] → Starting Gap Analysis
+  [22:02:47.762]   F0_expired: ['5d', '20d', '60d']
+  [22:02:47.762]   F1_current: ['5d', '20d', '60d']
+  [22:02:47.762]   F2_next: ['5d', '20d', '60d']
+  [22:02:47.762] ← gap analysis computed (0.022s)
+
+─── STEP 17/33: HAR-RV Analysis ────────────────────────────────────────────────────────────
+  [22:02:47.762] → Starting HAR-RV Analysis
+2026-05-28 22:02:47 | INFO     | __main__ | -- Computing HAR-RV analysis (OLS, PI, Conformal, QR) --
+  [22:02:47.880]   OLS raw: R²=0.0209, betas_plausible=False
+  [22:02:47.881]   OLS log: R²=0.1357, betas_plausible=False
+  [22:02:47.881]   QR-OLS divergence: 42.42% [flagged=True]
+  [22:02:47.881] ← har_analysis computed (0.119s)
+
+─── STEP 18/33: RV Forecasts ────────────────────────────────────────────────────────────
+  [22:02:47.881] → Starting RV Forecasts
+  [22:02:47.903]   to_nearest_thu_1845: HAR=0.21256, EWMA=0.134506
+  [22:02:47.903]     consensus=degraded_HAR_OLS_significantly_higher, selected=EWMA_selected_HAR_unreliable(betas_plausible=False; R²<0.15; Jensen_correction=9.8pp>3.0pp)
+  [22:02:47.903]   to_next_thu_1845: HAR=0.123096, EWMA=0.134771
+  [22:02:47.903]     consensus=degraded_mild_disagreement, selected=EWMA_selected_HAR_unreliable(betas_plausible=False)
+  [22:02:47.903]   ewma_yz20d_identity.nearest: True (rel_diff=0.000167)
+  [22:02:47.903]   ewma_yz20d_identity.next: True (rel_diff=0.002138)
+  [22:02:47.903] ← rv_forecasts computed (0.023s)
+
+─── STEP 19/33: Samuelson Daily ────────────────────────────────────────────────────────────
+  [22:02:47.903] → Starting Samuelson Daily
+2026-05-28 22:02:47 | DEBUG    | si_vol.analytics.samuelson | K.5 monotonicity fix: DTE_2 mean_vol 0.1383 > DTE_1 0.1284 → parametric 0.2640
+2026-05-28 22:02:47 | DEBUG    | si_vol.analytics.samuelson | K.5: monotonicity violation at DTE_6 but no parametric fallback
+2026-05-28 22:02:47 | DEBUG    | si_vol.analytics.samuelson | K.5 monotonicity fix: DTE_7 mean_vol 0.1544 > DTE_6 0.1329 → parametric 0.1411
+2026-05-28 22:02:47 | DEBUG    | si_vol.analytics.samuelson | K.5: monotonicity violation at DTE_8 but no parametric fallback
+  [22:02:47.935]   status=normal_for_dte, z_score=0.36
+  [22:02:47.935] ← samuelson computed (0.032s)
+
+─── STEP 20/33: Volume Ratio Historical ────────────────────────────────────────────────────────────
+  [22:02:47.935] → Starting Volume Ratio Historical
+  [22:02:47.991]   z_vs_history=-0.61
+  [22:02:47.991] ← volume_ratio_historical computed (0.055s)
+
+─── STEP 21/33: Gap Regime Analysis ────────────────────────────────────────────────────────────
+  [22:02:47.991] → Starting Gap Regime Analysis
+  [22:02:47.991]   emerging=True, regime_type=gradual_buildup
+  [22:02:47.991]   F2_gap: freq_5d=14.5, leading_signal=True
+  [22:02:47.991] ← gap_regime_analysis computed (0.000s)
+
+─── STEP 22/33: HAR Model Quality ────────────────────────────────────────────────────────────
+  [22:02:47.991] → Starting HAR Model Quality
+  [22:02:47.991]   model_reliability=unreliable, is_reliable=False
+  [22:02:47.991] ← HAR model quality assessed (0.000s)
+
+─── STEP 23/33: State Labels (Preliminary) ────────────────────────────────────────────────────────────
+  [22:02:47.991] → Starting State Labels (Preliminary)
+  [22:02:47.991]   regime=normal_stable, market=tense
+  [22:02:47.991] ← state_labels (preliminary) computed (0.000s)
+
+─── STEP 24/33: Data Quality Warnings ────────────────────────────────────────────────────────────
+  [22:02:47.991] → Starting Data Quality Warnings
+  [22:02:47.991]   GAP_REGIME_EMERGING: info
+  [22:02:47.991]   INSUFFICIENT_DATA: critical
+  [22:02:47.991]   LOW_R_SQUARED_LOG: critical
+  [22:02:47.991]   HAR_BETAS_IMPLAUSIBLE_LOG: warning
+  [22:02:47.991]   LOW_R_SQUARED_RAW: critical
+  [22:02:47.991]   HAR_BETAS_IMPLAUSIBLE_RAW: warning
+  [22:02:47.991] ← 6 DQ warnings (0.000s)
+
+─── STEP 25/33: State Labels (Final) ────────────────────────────────────────────────────────────
+  [22:02:47.991] → Starting State Labels (Final)
+  [22:02:47.991]   regime=normal_stable, strategy=cautious
+  [22:02:47.991]   confidence=low, market=tense
+  [22:02:47.991] ← state_labels (final) computed (0.000s)
+
+─── STEP 26/33: Distribution Classification ────────────────────────────────────────────────────────────
+  [22:02:47.991] → Starting Distribution Classification
+  [22:02:47.991]   skew_5d=left, skew_20d=left
+  [22:02:47.991] ← distribution_classification computed (0.000s)
+
+─── STEP 27/33: Cross-Contract Block Assembly ────────────────────────────────────────────────────────────
+  [22:02:47.991] → Starting Cross-Contract Block Assembly
+  [22:02:47.991]   term_structure=backwardation
+  [22:02:47.991] ← cross_contract_metrics assembled (0.000s)
+
+─── STEP 28/33: Session Timing ────────────────────────────────────────────────────────────
+  [22:02:47.991] → Starting Session Timing
+  [22:02:47.991]   session_status=intraday, minutes_until_close=1062
+  [22:02:47.991] ← session timing computed (0.000s)
+
+─── STEP 29/33: Assemble Output Dict ────────────────────────────────────────────────────────────
+  [22:02:47.991] → Starting Assemble Output Dict
+  [22:02:47.991]   output dict keys: 18
+  [22:02:47.991] ← output dict assembled (0.000s)
+
+─── STEP 30/33: Save JSON ────────────────────────────────────────────────────────────
+  [22:02:47.991] → Starting Save JSON
+2026-05-28 22:02:47 | INFO     | __main__ | JSON saved: data/output/si_vol_analytics_320_20260529_010234.json
+  [22:02:47.993]   path=si_vol_analytics_320_20260529_010234.json, size=45.3 KB
+  [22:02:47.993] ← JSON saved (0.002s)
+
+─── STEP 31/33: Self-Tests ────────────────────────────────────────────────────────────
+  [22:02:47.993] → Starting Self-Tests
+2026-05-28 22:02:47 | INFO     | __main__ | All self-tests passed.
+  [22:02:47.993] ← All self-tests PASSED (0.000s)
+
+─── STEP 32/33: Dashboard ────────────────────────────────────────────────────────────
+  [22:02:47.993] → Starting Dashboard
+2026-05-28 22:02:49 | INFO     | si_vol.viz.dashboard | Dashboard saved: data/output/charts/analytics_dashboard_3.2.0.png
+  [22:02:49.395] ← dashboard saved (1.402s)
+
+─── STEP 33/33: Final ────────────────────────────────────────────────────────────
+  [22:02:49.395] → Starting Final
+2026-05-28 22:02:49 | INFO     | __main__ | Pipeline 3.2.0 complete. Artifacts: data/output/
+  [22:02:49.395]   Pipeline complete
+
+======================================================================
+  PIPELINE SUMMARY
+======================================================================
+  Contracts:
+    F0: SiH6 [expired(frozen)]
+    F1: SiM6 DTE=14td
+    F2: SiU6 DTE=79td
+  Volatility (F1):
+    YZ: 5d=14.42%, 20d=13.45%, 60d=14.50%, 250d=15.00%
+    CC: 5d=16.97%, 20d=15.67%, 60d=15.15%, 250d=13.29%
+    Semivar: N/A (ratio=N/A)
+    Skew: 5d=left, 20d=left
+  Forecast (nearest_thu 2026-06-04T18:45:00+03:00):
+    HAR_log: 21.26% [unreliable]
+    EWMA:    13.45%
+    Selected: 13.45% (EWMA_selected_HAR_unreliable(betas_plausible=False; R²<0.15; Jensen_correction=9.8pp>3.0pp))
+    Consensus: degraded_HAR_OLS_significantly_higher
+  Forecast (next_thu 2026-06-11T18:45:00+03:00):
+    HAR_log: 12.31% [unreliable]
+    EWMA:    13.48%
+    Selected: 13.48% (EWMA_selected_HAR_unreliable(betas_plausible=False))
+    Consensus: degraded_mild_disagreement
+  HAR Model:
+    raw: R²=0.0209, betas_plausible=False
+      β_1d=0.047, β_5d=0.157, β_20d=0.157
+    log: R²=0.1357, betas_plausible=False
+      β_1d=-0.083, β_5d=0.931, β_20d=-0.294
+    QR-OLS divergence: 42.42% [FLAGGED]
+      reason: right_skew_heavy_tail
+    k_multiplier: raw_68=0.5185, raw_90=0.8392, log_68=0.5924, log_90=0.8392
+    Jensen bias (nearest): 9.81pp [FLAGGED]
+    Jensen bias (next): 1.10pp
+  Data Quality:
+    Warnings: 6 (3 critical, 2 warning, 1 info)
+      GAP_REGIME_EMERGING: info
+      INSUFFICIENT_DATA: critical
+      LOW_R_SQUARED_LOG: critical
+      HAR_BETAS_IMPLAUSIBLE_LOG: warning
+      LOW_R_SQUARED_RAW: critical
+      HAR_BETAS_IMPLAUSIBLE_RAW: warning
+  State Labels:
+    vol_regime: normal_stable
+    overall_market_state: tense
+    strategy_hint: cautious
+    confidence_level: low
+    calendar_rv_direction_nearest: backwardation
+    calendar_rv_direction_next: flat
+  Anomalies:
+    pct_rank_inversion: False
+    yz_cc_inversion: F1_5d, F1_20d
+    ewma_yz20d_identity.nearest: true (rel_diff=0.000167)
+    ewma_yz20d_identity.next: true (rel_diff=0.002138)
+    calendar_rv_fmb_next: null
+
+======================================================================
+  Duration: 14.9 seconds
+  Steps completed: 33/33
+  Warnings seen: 0
+  Output: data/output/si_vol_analytics_320_20260529_010234.json
+======================================================================
