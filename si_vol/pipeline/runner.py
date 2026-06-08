@@ -75,7 +75,7 @@ log = get_logger(__name__)
 # v3.0.1D [Cluster D, Error 1.7]: Helper to load previous day's regime/state
 # for hysteresis and persistence tracking. Returns (previous_regime, previous_state_labels).
 # If no previous output found, returns (None, None) → first-run behavior (no hysteresis).
-def _load_previous_state(out_dir: Path) -> tuple[Optional[dict], Optional[dict]]:
+def _load_previous_state(out_dir: Path) -> tuple[Optional[dict[str, Any]], Optional[dict[str, Any]]]:
     """Load previous day's regime_classification and state_labels from most recent JSON.
 
     v3.0.1D [Cluster D, Error 1.7]: The pipeline needs yesterday's regime to
@@ -499,8 +499,8 @@ def run_pipeline(
             state_labels=state_labels_prelim,
         )
         if plog:
-            for w in dq_warnings:
-                plog.step_detail(f"{w.get('code')}: {w.get('severity')}")
+            for warning in dq_warnings:
+                plog.step_detail(f"{warning.get('code')}: {warning.get('severity')}")
             plog.step_result(f"{len(dq_warnings)} DQ warnings")
 
         # ── STEP 24/32: State labels (final) ──

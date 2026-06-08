@@ -50,6 +50,7 @@ show_missing = true
 skip_covered = true
 
 [tool.mypy]
+ignore_missing_imports = true
 strict = true
 plugins = ["pydantic.mypy"]
 
