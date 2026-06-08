@@ -167,7 +167,7 @@ class PipelineFileLogger:
         self._current_step_name = name
         self._step_start_time = time.time()
         sep = "─" * 60
-        self._write(f"")
+        self._write("")
         self._write(f"─── STEP {step_id}/{self.TOTAL_STEPS}: {name} {sep}")
         if params:
             for k, v in params.items():
@@ -202,9 +202,9 @@ class PipelineFileLogger:
     def pipeline_summary(self, output: dict[str, Any]) -> None:
         """Write the PIPELINE SUMMARY section from the final output dict."""
         sep = "=" * 70
-        self._write(f"")
+        self._write("")
         self._write(f"{sep}")
-        self._write(f"  PIPELINE SUMMARY")
+        self._write("  PIPELINE SUMMARY")
         self._write(f"{sep}")
 
         # ── Contracts ──
@@ -212,15 +212,15 @@ class PipelineFileLogger:
         f0 = contracts.get("F0_expired", {})
         f1 = contracts.get("F1_current", {})
         f2 = contracts.get("F2_next", {})
-        self._write(f"  Contracts:")
-        f0_tag = f"expired(frozen)" if f0.get("is_frozen") else f"expired"
+        self._write("  Contracts:")
+        f0_tag = "expired(frozen)" if f0.get("is_frozen") else "expired"
         self._write(f"    F0: {f0.get('ticker','?')} [{f0_tag}]")
         self._write(f"    F1: {f1.get('ticker','?')} DTE={f1.get('days_to_expiry','?')}td")
         self._write(f"    F2: {f2.get('ticker','?')} DTE={f2.get('days_to_expiry','?')}td")
 
         # ── Volatility (F1) ──
         vol_f1 = output.get("volatility", {}).get("F1_current", {})
-        self._write(f"  Volatility (F1):")
+        self._write("  Volatility (F1):")
         for est in ("YZ", "CC"):
             vals = []
             for w in (5, 20, 60, 250):
@@ -257,7 +257,7 @@ class PipelineFileLogger:
             sel_str = f"{float(selected)*100:.2f}%" if selected is not None else "N/A"
 
             self._write(f"  Forecast ({label} {target}):")
-            self._write(f"    HAR_log: {har_rv_str}" + (f" [unreliable]" if not har.get("betas_plausible", True) else ""))
+            self._write(f"    HAR_log: {har_rv_str}" + (" [unreliable]" if not har.get("betas_plausible", True) else ""))
             self._write(f"    EWMA:    {ewma_rv_str}")
             self._write(f"    Selected: {sel_str} ({reason})")
             self._write(f"    Consensus: {consensus}")
@@ -265,7 +265,7 @@ class PipelineFileLogger:
         # ── HAR Model ──
         ha = output.get("har_analysis", {})
         k_mult = ha.get("k_multiplier", {})
-        self._write(f"  HAR Model:")
+        self._write("  HAR Model:")
         # R² from point forecasts
         for label_str in ("raw", "log"):
             ols = ha.get(f"ols_{label_str}", {})
@@ -299,7 +299,7 @@ class PipelineFileLogger:
             jf = har.get("jensen_bias_flagged")
             if jb is not None:
                 self._write(f"    Jensen bias ({horizon_key.split('_')[1]}): {jb:.2f}pp" +
-                            (f" [FLAGGED]" if jf else ""))
+                            (" [FLAGGED]" if jf else ""))
 
         # ── Data Quality ──
         dq = output.get("data_quality", {})
@@ -307,14 +307,14 @@ class PipelineFileLogger:
         n_crit = sum(1 for w in warnings if w.get("severity") == "critical")
         n_warn = sum(1 for w in warnings if w.get("severity") == "warning")
         n_info = sum(1 for w in warnings if w.get("severity") == "info")
-        self._write(f"  Data Quality:")
+        self._write("  Data Quality:")
         self._write(f"    Warnings: {len(warnings)} ({n_crit} critical, {n_warn} warning, {n_info} info)")
         for w in warnings:
             self._write(f"      {w.get('code','?')}: {w.get('severity','?')}")
 
         # ── State Labels ──
         sl = output.get("state_labels", {})
-        self._write(f"  State Labels:")
+        self._write("  State Labels:")
         for key in ("vol_regime", "overall_market_state", "strategy_hint", "confidence_level"):
             if key in sl:
                 self._write(f"    {key}: {sl[key]}")
@@ -323,7 +323,7 @@ class PipelineFileLogger:
                 self._write(f"    {key}: {sl[key]}")
 
         # ── Anomalies ──
-        self._write(f"  Anomalies:")
+        self._write("  Anomalies:")
         # pct_rank_inversion
         inv = vol_f1.get("pct_rank_inversion", {})
         if inv:
@@ -339,7 +339,7 @@ class PipelineFileLogger:
             if parts:
                 self._write(f"    yz_cc_inversion: {', '.join(parts)}")
             else:
-                self._write(f"    yz_cc_inversion: none")
+                self._write("    yz_cc_inversion: none")
 
         # ewma_yz20d_identity
         ey_id = rv.get("ewma_yz20d_identity", {})
@@ -350,12 +350,12 @@ class PipelineFileLogger:
 
         # calendar_rv_fmb_next
         if sl.get("calendar_rv_fmb_next") is None:
-            self._write(f"    calendar_rv_fmb_next: null")
+            self._write("    calendar_rv_fmb_next: null")
 
     def footer(self, duration_sec: float, json_path: str) -> None:
         """Write the log file footer."""
         sep = "=" * 70
-        self._write(f"")
+        self._write("")
         self._write(f"{sep}")
         self._write(f"  Duration: {duration_sec:.1f} seconds")
         self._write(f"  Steps completed: {self._step_count}/{self.TOTAL_STEPS}")

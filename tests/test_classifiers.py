@@ -1,4 +1,4 @@
-"""v.3.2"""
+# v.3.2
 import pytest
 from si_vol.analytics.classifiers import (
     classify_skew, classify_kurtosis,

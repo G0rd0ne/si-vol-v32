@@ -1,4 +1,4 @@
-"""v.3.2: Self-tests unit tests using synthetic data (no golden fixture dependency)."""
+# v.3.2
 import copy
 import pytest
 from si_vol.pipeline.self_tests import run_self_tests

@@ -1,4 +1,4 @@
-"""v.3.2: Dashboard tests using synthetic data (no golden fixture dependency)."""
+# v.3.2
 import tempfile
 from pathlib import Path
 import pytest

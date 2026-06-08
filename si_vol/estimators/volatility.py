@@ -253,13 +253,13 @@ def rogers_satchell_daily_var(df: pd.DataFrame) -> pd.Series:
     """
     o = df["open"].to_numpy(dtype=np.float64)
     h = df["high"].to_numpy(dtype=np.float64)
-    l = df["low"].to_numpy(dtype=np.float64)
+    lo = df["low"].to_numpy(dtype=np.float64)
     c = df["close"].to_numpy(dtype=np.float64)
 
     # Guard: avoid log(0) or log(negative)
-    ok = (o > 0) & (h > 0) & (l > 0) & (c > 0)
+    ok = (o > 0) & (h > 0) & (lo > 0) & (c > 0)
     # OHLC constraint: H >= max(O,C) and L <= min(O,C)
-    ok &= (h >= np.maximum(o, c)) & (l <= np.minimum(o, c))
+    ok &= (h >= np.maximum(o, c)) & (lo <= np.minimum(o, c))
 
     var = np.full(len(df), np.nan, dtype=np.float64)
     idx = np.where(ok)[0]
@@ -268,7 +268,7 @@ def rogers_satchell_daily_var(df: pd.DataFrame) -> pd.Series:
         return pd.Series(var, index=df.index)
 
     ho = np.log(h[idx] / o[idx])
-    lo = np.log(l[idx] / o[idx])
+    lo = np.log(lo[idx] / o[idx])
     co = np.log(c[idx] / o[idx])
 
     rs = ho * (ho - co) + lo * (lo - co)

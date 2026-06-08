@@ -194,8 +194,8 @@ def compute_vol_metrics(ohlcv: dict[str, pd.DataFrame], days_since_f0: int, cfg:
 
             if yz_f is not None and cc_f is not None and yz_f != 0 and cc_f != 0:
                 # Check if YZ and CC are on opposite sides of their 60d counterpart
-                yz_60 = vd.get(f"YZ_60d")
-                cc_60 = vd.get(f"CC_60d")
+                yz_60 = vd.get("YZ_60d")
+                cc_60 = vd.get("CC_60d")
                 yz_60_f = yz_60 if isinstance(yz_60, (int, float, type(None))) else (yz_60.get("value") if isinstance(yz_60, dict) else None)
                 cc_60_f = cc_60 if isinstance(cc_60, (int, float, type(None))) else (cc_60.get("value") if isinstance(cc_60, dict) else None)
 
@@ -317,10 +317,10 @@ def compute_roc(vol_series: dict) -> dict[str, Any]:
         if has_10d_spike and roc10_val is not None:
             if roc5 < 0 and roc10_val > 0:
                 # 5d cooling but 10d warming → recent reversal
-                roc["momentum_5d_vs_20d"] = f"mixed_cooling_with_recent_spike"
+                roc["momentum_5d_vs_20d"] = "mixed_cooling_with_recent_spike"
             elif roc5 > 0 and roc10_val < 0:
                 # 5d warming but 10d cooling → recent reversal
-                roc["momentum_5d_vs_20d"] = f"mixed_warming_with_recent_cooling"
+                roc["momentum_5d_vs_20d"] = "mixed_warming_with_recent_cooling"
             else:
                 roc["momentum_5d_vs_20d"] = base_momentum
         else:

@@ -22,7 +22,7 @@ har_quantile_backtest   : walk-forward backtest with coverage & pinball loss
 """
 from __future__ import annotations
 
-"""v.3.2"""
+# v.3.2
 
 from typing import Any, Optional
 

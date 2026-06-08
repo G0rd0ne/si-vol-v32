@@ -8,7 +8,7 @@ v.3.2: Removed golden fixture (v2.6.0) comparisons — now we have our own v3.2 
 """
 from __future__ import annotations
 
-"""v.3.2"""
+# v.3.2
 
 from datetime import date, datetime
 from pathlib import Path

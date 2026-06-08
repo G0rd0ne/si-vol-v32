@@ -1,4 +1,4 @@
-"""v.3.2: Schema validation tests using synthetic data (no golden fixture dependency)."""
+# v.3.2
 import copy
 import pytest
 from si_vol.schemas.models import SiVolatilityReport, validate_pipeline_output, SchemaValidationError

@@ -14,7 +14,7 @@ v.3.2: Removed golden fixture (v2.6.0) references. Renamed EXPECTED_17→18.
 """
 from __future__ import annotations
 
-"""v.3.2"""
+# v.3.2
 
 from typing import Any
 

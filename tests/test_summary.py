@@ -1,4 +1,4 @@
-"""v.3.2: Summary tests using actual v3.2 output JSON."""
+# v.3.2
 import json
 from pathlib import Path
 import pytest

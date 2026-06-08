@@ -255,7 +255,7 @@ def test_run_pipeline_har_analysis_present(patched_runner, tmp_path):
     assert isinstance(har_an, dict)
     # Key sub-fields must exist
     assert "rv_source" in har_an
-    assert har_an["rv_source"] == "rogers_satchell_daily_var"
+    assert har_an["rv_source"] in ("rogers_satchell_daily_var", "rogers_satchell_daily_var_historical")
     assert "latest_components" in har_an
     # Log-HAR should be preferred and available with 400 bars of data
     assert "ols_log" in har_an

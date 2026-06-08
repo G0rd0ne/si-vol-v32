@@ -26,7 +26,7 @@ on any import of this module. See si_vol/viz/dashboard.py for details.
 """
 from __future__ import annotations
 
-"""v.3.1.1K v.3.1.1L"""
+# v.3.1.1
 
 import json
 import math

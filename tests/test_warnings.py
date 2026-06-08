@@ -1,4 +1,4 @@
-"""v.3.2"""
+# v.3.2
 import pytest
 from si_vol.analytics.warnings import build_data_quality_warnings
 from si_vol.config import ThresholdConfig
